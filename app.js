@@ -244,6 +244,9 @@
     phoneInput: '+7 (999) 123-45-67',
     pinDigits: '',
     pinStatus: 'saved', // 'saved' | 'skipped'
+    asisHomeSubview: 'home', // 'home' | 'menu' | 'pin'
+    asisPinDigits: '',
+    asisPinSet: false,
     validationError: '',
   };
 
@@ -286,6 +289,9 @@
       state.asisDocExpanded = false;
       state.asisOtpWeb = '';
       state.asisOtpDbo = '';
+      state.asisHomeSubview = 'home';
+      state.asisPinDigits = '';
+      state.asisPinSet = false;
     } else {
       state.tobeStep = 0;
       state.tobeConsent = true;
@@ -303,6 +309,7 @@
     state.validationError = '';
     if (scenarioId === 'asis') {
       state.asisStep = bounded;
+      state.asisHomeSubview = 'home';
     } else {
       state.tobeStep = bounded;
     }
@@ -841,9 +848,99 @@
           </div>
         `;
 
-      // Шаг 8: ДБО: главная (Боль: нет подсказки про ПИН)
+      // Шаг 8: ДБО: главная (Боль: нет подсказки про ПИН; пункт «Установка ПИН-кода» спрятан в «Меню ···»)
       case 7:
-      default:
+      default: {
+        if (state.asisHomeSubview === 'menu') {
+          return `
+            <div class="wf-subview-header">
+              <button type="button" class="btn btn--secondary btn--sm" data-action="asis-close-menu">
+                ← Назад
+              </button>
+              <span class="badge badge--danger">Поиск ПИН вручную</span>
+            </div>
+
+            <h3 class="wf-title">Меню карты</h3>
+            <p class="wf-subtitle">Дебетовая карта •••• 4821</p>
+
+            <div class="wf-menu-list">
+              <div class="wf-menu-item wf-menu-item--disabled">
+                <span>Реквизиты карты</span>
+                <span>›</span>
+              </div>
+              <div class="wf-menu-item wf-menu-item--disabled">
+                <span>Лимиты и безопасность</span>
+                <span>›</span>
+              </div>
+              <div class="wf-menu-item wf-menu-item--disabled">
+                <span>Уведомления по операциям</span>
+                <span>›</span>
+              </div>
+              <button type="button" class="wf-menu-item wf-menu-item--pin" data-action="asis-open-pin">
+                <span>Установка ПИН-кода</span>
+                <span>${state.asisPinSet ? 'Изменить ›' : 'Открыть ›'}</span>
+              </button>
+              <div class="wf-menu-item wf-menu-item--disabled">
+                <span>Заблокировать карту</span>
+                <span>›</span>
+              </div>
+            </div>
+
+            <div class="wf-alert-box wf-alert-box--danger">
+              Клиенту приходится самостоятельно искать «Установка ПИН-кода» среди пунктов меню.
+            </div>
+
+            <div class="phone-footer-actions">
+              <button type="button" class="btn btn--full" data-action="go-tobe">
+                Перейти к TO-BE →
+              </button>
+            </div>
+          `;
+        }
+
+        if (state.asisHomeSubview === 'pin') {
+          const dots = [0, 1, 2, 3]
+            .map((i) => {
+              const ch = state.asisPinDigits[i] || '';
+              return `<div class="pin-dot ${ch ? 'is-filled' : ''}">${ch ? '•' : ''}</div>`;
+            })
+            .join('');
+
+          return `
+            <div class="wf-subview-header">
+              <button type="button" class="btn btn--secondary btn--sm" data-action="asis-open-menu">
+                ← В меню
+              </button>
+              <span class="badge badge--warn">Из меню карты</span>
+            </div>
+
+            <h3 class="wf-title">Установка ПИН-кода</h3>
+            <p class="wf-subtitle">Введите 4 цифры для карты •••• 4821.</p>
+
+            <div class="pin-dots" aria-label="Поле ввода 4 цифр ПИН-кода">
+              ${dots}
+            </div>
+
+            <div style="display: flex; justify-content: center;">
+              <button type="button" class="autofill-chip" data-action="asis-pin-quickfill">
+                Быстрый ввод: <code>1234</code>
+              </button>
+            </div>
+
+            <div class="mini-keypad" aria-label="Цифровая клавиатура ПИН-кода">
+              ${['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '⌫']
+                .map((key) => `<button type="button" class="keypad-btn" data-pin-key="${key}">${key}</button>`)
+                .join('')}
+            </div>
+
+            <div class="phone-footer-actions">
+              <button type="button" class="btn btn--full" data-action="asis-save-pin">
+                Сохранить ПИН
+              </button>
+            </div>
+          `;
+        }
+
         return `
           <div class="bank-card-wire">
             <div class="bank-card-wire__top">
@@ -860,12 +957,22 @@
           <div class="quick-actions">
             <div class="quick-action-btn">Пополнить</div>
             <div class="quick-action-btn">Перевести</div>
-            <div class="quick-action-btn">Меню ···</div>
+            <button type="button" class="quick-action-btn quick-action-btn--interactive" data-action="asis-open-menu">
+              Меню ···
+            </button>
           </div>
 
-          <div class="wf-alert-box wf-alert-box--danger">
-            Боль: клиенту нужно самому искать установку ПИН-кода в меню.
-          </div>
+          ${
+            state.asisPinSet
+              ? `
+              <div class="wf-alert-box wf-alert-box--warn">
+                ПИН-код установлен вручную через «Меню ···» → «Установка ПИН-кода» (лишний поиск для клиента).
+              </div>`
+              : `
+              <div class="wf-alert-box wf-alert-box--danger">
+                Боль: клиенту нужно самому искать установку ПИН-кода в меню (нажмите «Меню ···»).
+              </div>`
+          }
 
           <div class="wf-card wf-card--dashed">
             <span class="wf-subtitle">
@@ -882,6 +989,7 @@
             </button>
           </div>
         `;
+      }
     }
   }
 
@@ -1338,12 +1446,16 @@
     const pinKeyBtn = event.target.closest('[data-pin-key]');
     if (pinKeyBtn) {
       const key = pinKeyBtn.dataset.pinKey;
+      const pinField =
+        state.mode === 'asis' && state.asisStep === 7 && state.asisHomeSubview === 'pin'
+          ? 'asisPinDigits'
+          : 'pinDigits';
       if (key === 'C') {
-        state.pinDigits = '';
+        state[pinField] = '';
       } else if (key === '⌫') {
-        state.pinDigits = state.pinDigits.slice(0, -1);
-      } else if (state.pinDigits.length < 4) {
-        state.pinDigits += key;
+        state[pinField] = state[pinField].slice(0, -1);
+      } else if (state[pinField].length < 4) {
+        state[pinField] += key;
       }
       render();
       return;
@@ -1361,6 +1473,16 @@
         goToStep(currentScenario, currentIdx + 1);
         break;
       case 'prev':
+        if (currentScenario === 'asis' && state.asisStep === 7 && state.asisHomeSubview === 'pin') {
+          state.asisHomeSubview = 'menu';
+          render();
+          break;
+        }
+        if (currentScenario === 'asis' && state.asisStep === 7 && state.asisHomeSubview === 'menu') {
+          state.asisHomeSubview = 'home';
+          render();
+          break;
+        }
         goToStep(currentScenario, currentIdx - 1);
         break;
       case 'restart':
@@ -1435,6 +1557,30 @@
       case 'back-to-pin':
         goToStep('tobe', 4);
         break;
+      case 'asis-open-menu':
+        state.asisHomeSubview = 'menu';
+        render();
+        break;
+      case 'asis-close-menu':
+        state.asisHomeSubview = 'home';
+        render();
+        break;
+      case 'asis-open-pin':
+        state.asisHomeSubview = 'pin';
+        render();
+        break;
+      case 'asis-pin-quickfill':
+        state.asisPinDigits = '1234';
+        render();
+        break;
+      case 'asis-save-pin':
+        if (state.asisPinDigits.length < 4) {
+          state.asisPinDigits = '1234';
+        }
+        state.asisPinSet = true;
+        state.asisHomeSubview = 'home';
+        render();
+        break;
       default:
         break;
     }
@@ -1462,16 +1608,19 @@
     }
   });
 
-  // Keyboard support for PIN step in TO-BE
+  // Keyboard support for PIN entry (TO-BE step 5 & AS-IS step 8 manual menu)
   window.addEventListener('keydown', (event) => {
-    if (state.mode !== 'tobe' || state.tobeStep !== 4) return;
+    const isTobePin = state.mode === 'tobe' && state.tobeStep === 4;
+    const isAsisPin = state.mode === 'asis' && state.asisStep === 7 && state.asisHomeSubview === 'pin';
+    if (!isTobePin && !isAsisPin) return;
     if (event.target.tagName === 'INPUT') return;
 
-    if (/^[0-9]$/.test(event.key) && state.pinDigits.length < 4) {
-      state.pinDigits += event.key;
+    const pinField = isAsisPin ? 'asisPinDigits' : 'pinDigits';
+    if (/^[0-9]$/.test(event.key) && state[pinField].length < 4) {
+      state[pinField] += event.key;
       render();
-    } else if (event.key === 'Backspace' && state.pinDigits.length > 0) {
-      state.pinDigits = state.pinDigits.slice(0, -1);
+    } else if (event.key === 'Backspace' && state[pinField].length > 0) {
+      state[pinField] = state[pinField].slice(0, -1);
       render();
     }
   });

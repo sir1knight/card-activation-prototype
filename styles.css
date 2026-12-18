@@ -1110,6 +1110,66 @@ button {
   text-align: center;
 }
 
+.quick-action-btn--interactive {
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  background: var(--bg-surface);
+  transition: background 0.15s ease, transform 0.08s ease;
+}
+
+.quick-action-btn--interactive:hover {
+  background: var(--bg-muted);
+}
+
+.quick-action-btn--interactive:active {
+  transform: translateY(1px);
+}
+
+.wf-menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wf-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-surface);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+.wf-menu-item--disabled {
+  cursor: default;
+  opacity: 0.72;
+}
+
+.wf-menu-item--pin {
+  border: 1.5px solid var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+  background: var(--bg-surface);
+}
+
+.wf-menu-item--pin:hover {
+  background: var(--bg-muted);
+}
+
+.wf-subview-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .pin-dots {
   display: flex;
   justify-content: center;
