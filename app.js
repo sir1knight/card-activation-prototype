@@ -22,7 +22,7 @@
           noteTitle: 'Начало пути в SMS',
           noteText:
             'Клиент получает первую SMS с внешней ссылкой. Требуется переключение из мессенджера в мобильный браузер.',
-          noteBadge: { text: 'SMS #1 (можно исключить в TO-BE)', tone: 'warn' },
+          noteBadge: { text: 'SMS #1 · ссылка ведёт в браузер', tone: 'warn' },
         },
         {
           id: 'asis-2',
@@ -135,31 +135,45 @@
       shortName: 'TO-BE',
       title: 'TO-BE: Пилот в ДБО',
       subtitle: 'Весь процесс активации и установки ПИН-кода внутри мобильного банка',
-      totalSms: 1,
-      environments: ['App Store', 'ДБО'],
+      totalSms: 2,
+      environments: ['SMS', 'App Store', 'ДБО'],
       steps: [
         {
           id: 'tobe-1',
           stepNumber: 1,
-          title: 'App Store',
-          shortDesc: 'Переход по QR с конверта без активационной SMS',
-          env: 'App Store',
-          smsCount: 0,
-          smsBadge: null,
-          goodBadge: { text: 'QR с конверта · 0 SMS', tone: 'success' },
-          miniWire: 'store',
-          noteTitle: 'Прямой вход без активационной SMS',
+          title: 'SMS со ссылкой на ДБО',
+          shortDesc: '«Установите приложение и активируйте карту»',
+          env: 'SMS',
+          smsCount: 1,
+          smsBadge: { text: 'SMS #1 · Ссылка в ДБО', tone: 'success' },
+          miniWire: 'sms',
+          noteTitle: 'Стартовая SMS ведёт сразу в приложение',
           noteText:
-            'Клиент сканирует QR-код с конверта карты (или открывает прямую ссылку) и сразу попадает в App Store. Активационная SMS не требуется.',
-          noteBadge: { text: 'Без SMS #1 и без браузера', tone: 'success' },
+            'Клиент получает SMS «Установите приложение и активируйте карту» со ссылкой сразу на установку ДБО — без веб-страницы в браузере.',
+          noteBadge: { text: 'Сразу в App Store · без браузера', tone: 'success' },
         },
         {
           id: 'tobe-2',
           stepNumber: 2,
+          title: 'App Store',
+          shortDesc: 'Прямой переход из SMS к установке ДБО',
+          env: 'App Store',
+          smsCount: 1,
+          smsBadge: null,
+          goodBadge: { text: 'Минуя веб-этап', tone: 'success' },
+          miniWire: 'store',
+          noteTitle: 'Прямой переход в магазин приложений',
+          noteText:
+            'Из SMS клиент сразу попадает в App Store. Нет промежуточного веб-сайта и риска отвала до установки ДБО.',
+          noteBadge: { text: '0 веб-экранов · нет потери конверсии', tone: 'success' },
+        },
+        {
+          id: 'tobe-3',
+          stepNumber: 3,
           title: 'ДБО: ввод телефона',
           shortDesc: 'Экран входа в мобильное приложение',
           env: 'ДБО',
-          smsCount: 0,
+          smsCount: 1,
           smsBadge: null,
           miniWire: 'phone',
           noteTitle: 'Авторизация в ДБО',
@@ -168,41 +182,41 @@
           noteBadge: null,
         },
         {
-          id: 'tobe-3',
-          stepNumber: 3,
-          title: 'ДБО: подтверждение входа',
-          shortDesc: 'Единственная SMS за весь путь клиента',
-          env: 'ДБО',
-          smsCount: 1,
-          smsBadge: { text: 'SMS #1 · Единственная', tone: 'success' },
-          miniWire: 'otp',
-          noteTitle: 'Единственная SMS за весь путь',
-          noteText:
-            'Подтверждение входа одновременно даёт доверенную сессию ДБО для подписания документов по карте. Экономия 67% SMS.',
-          noteBadge: { text: 'Единственная SMS за весь путь (−67%)', tone: 'success' },
-        },
-        {
           id: 'tobe-4',
           stepNumber: 4,
+          title: 'ДБО: подтверждение входа',
+          shortDesc: 'Единственный OTP-код за весь путь',
+          env: 'ДБО',
+          smsCount: 2,
+          smsBadge: { text: 'SMS #2 · Единственный OTP', tone: 'success' },
+          miniWire: 'otp',
+          noteTitle: 'Единственный OTP за весь путь',
+          noteText:
+            'Подтверждение входа даёт доверенную сессию ДБО для подписания документов по карте — дополнительная OTP-SMS для веба больше не нужна.',
+          noteBadge: { text: 'Всего 2 SMS вместо 3 (−33%)', tone: 'success' },
+        },
+        {
+          id: 'tobe-5',
+          stepNumber: 5,
           title: 'ДБО: подписание документов',
           shortDesc: 'Подписание и активация прямо в приложении',
           env: 'ДБО',
-          smsCount: 1,
+          smsCount: 2,
           smsBadge: null,
           goodBadge: { text: 'Внутри ДБО · без доп. SMS', tone: 'success' },
           miniWire: 'docs',
           noteTitle: 'Бесшовная активация в ДБО',
           noteText:
             'Документы подписываются внутри авторизованной сессии ДБО без браузера и без повторного OTP-кода.',
-          noteBadge: { text: '0 веб-экранов · нет потери конверсии', tone: 'success' },
+          noteBadge: { text: '0 веб-экранов · без лишней OTP-SMS', tone: 'success' },
         },
         {
-          id: 'tobe-5',
-          stepNumber: 5,
+          id: 'tobe-6',
+          stepNumber: 6,
           title: 'ДБО: установка ПИН-кода',
           shortDesc: 'Задать 4 цифры сразу или «Пропустить»',
           env: 'ДБО',
-          smsCount: 1,
+          smsCount: 2,
           smsBadge: null,
           goodBadge: { text: 'ПИН сразу в потоке', tone: 'success' },
           miniWire: 'pin',
@@ -212,19 +226,19 @@
           noteBadge: { text: 'Снимает боль поиска ПИН в меню', tone: 'success' },
         },
         {
-          id: 'tobe-6',
-          stepNumber: 6,
+          id: 'tobe-7',
+          stepNumber: 7,
           title: 'ДБО: главная',
           shortDesc: 'Карта активна, доступны баланс и пополнение',
           env: 'ДБО',
-          smsCount: 1,
+          smsCount: 2,
           smsBadge: null,
-          goodBadge: { text: 'Готово за 6 шагов', tone: 'success' },
+          goodBadge: { text: 'Готово за 7 шагов', tone: 'success' },
           miniWire: 'home-tobe',
           noteTitle: 'Клиент сразу в ДБО с активной картой',
           noteText:
             'Баланс, пополнение и статус ПИН-кода видны сразу. Конверсия в активного пользователя ДБО существенно выше.',
-          noteBadge: { text: 'Итог: 1 SMS · 2 среды · 6 экранов', tone: 'success' },
+          noteBadge: { text: 'Итог: 2 SMS · 3 среды · 7 экранов', tone: 'success' },
         },
       ],
     },
@@ -489,7 +503,7 @@
           </p>
           <div class="legend-row">
             <span class="badge badge--danger">Проблемная зона / лишняя SMS (AS-IS)</span>
-            <span class="badge badge--success">Преимущество / единственная SMS (TO-BE)</span>
+            <span class="badge badge--success">Преимущество / целевой шаг (TO-BE)</span>
           </div>
         </div>
 
@@ -515,9 +529,9 @@
               <div class="kpi-card__values">
                 <span class="kpi-old">3 SMS</span>
                 <span class="kpi-arrow">→</span>
-                <span class="kpi-new">1 SMS</span>
+                <span class="kpi-new">2 SMS</span>
               </div>
-              <span class="badge badge--success" style="width: fit-content;">−67% на SMS</span>
+              <span class="badge badge--success" style="width: fit-content;">−33% (без OTP в вебе)</span>
             </div>
 
             <div class="kpi-card">
@@ -535,9 +549,9 @@
               <div class="kpi-card__values">
                 <span class="kpi-old">8</span>
                 <span class="kpi-arrow">→</span>
-                <span class="kpi-new">6</span>
+                <span class="kpi-new">7</span>
               </div>
-              <span class="badge badge--success" style="width: fit-content;">−25% шагов · 2 среды</span>
+              <span class="badge badge--success" style="width: fit-content;">3 среды вместо 4</span>
             </div>
 
             <div class="kpi-card">
@@ -563,8 +577,8 @@
                 <tr>
                   <td>Количество SMS</td>
                   <td><span class="badge badge--danger badge--mono">3 SMS</span></td>
-                  <td><span class="badge badge--success badge--mono">1 SMS</span></td>
-                  <td><span class="badge badge--success">−67% (экономия на шлюзе и меньше трения)</span></td>
+                  <td><span class="badge badge--success badge--mono">2 SMS</span></td>
+                  <td><span class="badge badge--success">−33% (убрана лишняя OTP-SMS в браузере)</span></td>
                 </tr>
                 <tr>
                   <td>Веб-этап (браузер)</td>
@@ -575,8 +589,8 @@
                 <tr>
                   <td>Количество экранов/шагов</td>
                   <td><span class="badge badge--mono">8 шагов · 4 среды</span></td>
-                  <td><span class="badge badge--success badge--mono">6 шагов · 2 среды</span></td>
-                  <td>Короче путь (App Store → ДБО)</td>
+                  <td><span class="badge badge--success badge--mono">7 шагов · 3 среды</span></td>
+                  <td>Короче путь (SMS → App Store → ДБО)</td>
                 </tr>
                 <tr>
                   <td>Установка ПИН-кода</td>
@@ -995,11 +1009,34 @@
 
   function renderTobeScreen(stepIndex) {
     switch (stepIndex) {
-      // Шаг 1: App Store (0 SMS)
+      // Шаг 1: SMS со ссылкой на приложение (SMS #1)
       case 0:
         return `
           <div class="wf-alert-box wf-alert-box--success">
-            Переход по QR-коду с конверта или прямой ссылке — без активационной SMS
+            SMS #1 · Прямой переход к установке ДБО без веб-этапа
+          </div>
+          <div class="sms-bubble">
+            <div class="sms-bubble__sender">
+              <span>BANK · SMS</span>
+              <span>сейчас</span>
+            </div>
+            <p class="sms-bubble__text">
+              Карта получена. Установите приложение и активируйте карту:
+            </p>
+            <button type="button" class="sms-link-btn" data-action="next">
+              🔗 https://bank.example/app
+            </button>
+          </div>
+          <p class="wf-subtitle" style="text-align: center; margin-top: 8px;">
+            Нажмите на ссылку в SMS, чтобы сразу перейти в App Store и установить ДБО
+          </p>
+        `;
+
+      // Шаг 2: App Store (SMS: 1)
+      case 1:
+        return `
+          <div class="wf-alert-box wf-alert-box--success">
+            Прямой переход из SMS в App Store — без промежуточной веб-страницы
           </div>
 
           <div class="wf-card">
@@ -1032,8 +1069,8 @@
           </div>
         `;
 
-      // Шаг 2: ДБО: ввод телефона (0 SMS)
-      case 1:
+      // Шаг 3: ДБО: ввод телефона (SMS: 1)
+      case 2:
         return `
           <h3 class="wf-title">Вход в мобильный банк</h3>
           <p class="wf-subtitle">Введите номер телефона для входа и активации новой карты.</p>
@@ -1056,11 +1093,11 @@
           </div>
         `;
 
-      // Шаг 3: ДБО: подтверждение входа (SMS #1 — единственная)
-      case 2:
+      // Шаг 4: ДБО: подтверждение входа (SMS #2 — единственный OTP)
+      case 3:
         return `
           <div class="wf-alert-box wf-alert-box--success">
-            ✓ Единственная SMS за весь путь
+            ✓ SMS #2 · Единственный OTP за весь путь (нет SMS в браузере)
           </div>
           <h3 class="wf-title">Подтверждение входа</h3>
           <p class="wf-subtitle">
@@ -1092,8 +1129,8 @@
           </div>
         `;
 
-      // Шаг 4: ДБО: подписание документов по карте (still 1 SMS)
-      case 3:
+      // Шаг 5: ДБО: подписание документов по карте (SMS: 2)
+      case 4:
         return `
           <div class="badge badge--success badge--wrap">Подписание в ДБО · без дополнительной SMS</div>
           <h3 class="wf-title">Подпишите документы по карте</h3>
@@ -1142,8 +1179,8 @@
           </div>
         `;
 
-      // Шаг 5: ДБО: установка ПИН-кода (Сохранить ПИН / Пропустить)
-      case 4: {
+      // Шаг 6: ДБО: установка ПИН-кода (Сохранить ПИН / Пропустить)
+      case 5: {
         const dots = [0, 1, 2, 3]
           .map((i) => {
             const ch = state.pinDigits[i] || '';
@@ -1183,8 +1220,8 @@
         `;
       }
 
-      // Шаг 6: ДБО: главная
-      case 5:
+      // Шаг 7: ДБО: главная
+      case 6:
       default: {
         const pinSaved = state.pinStatus === 'saved';
         return `
@@ -1222,7 +1259,7 @@
           <div class="wf-card wf-card--dashed">
             <strong style="font-size: 12px;">Пилотный сценарий TO-BE завершён</strong>
             <span class="wf-subtitle">
-              Итого: <strong>1 SMS</strong> (−67%), <strong>2 среды</strong>, <strong>6 экранов</strong>, без веб-этапа.
+              Итого: <strong>2 SMS</strong> (−33%), <strong>3 среды</strong>, <strong>7 экранов</strong>, без веб-этапа.
             </span>
           </div>
 
@@ -1250,7 +1287,7 @@
       ? step.smsCount >= 2
         ? ' metric-box--danger'
         : ''
-      : step.smsCount === 1
+      : step.smsCount >= 1
       ? ' metric-box--success'
       : '';
 
@@ -1529,7 +1566,7 @@
         if (!state.tobeOtpDbo.trim()) {
           state.tobeOtpDbo = '5904';
         }
-        goToStep('tobe', 3);
+        goToStep('tobe', 4);
         break;
       case 'tobe-sign':
         if (!state.tobeConsent) {
@@ -1537,7 +1574,7 @@
           render();
           return;
         }
-        goToStep('tobe', 4);
+        goToStep('tobe', 5);
         break;
       case 'pin-quickfill':
         state.pinDigits = '1234';
@@ -1548,14 +1585,14 @@
           state.pinDigits = '1234';
         }
         state.pinStatus = 'saved';
-        goToStep('tobe', 5);
+        goToStep('tobe', 6);
         break;
       case 'tobe-skip-pin':
         state.pinStatus = 'skipped';
-        goToStep('tobe', 5);
+        goToStep('tobe', 6);
         break;
       case 'back-to-pin':
-        goToStep('tobe', 4);
+        goToStep('tobe', 5);
         break;
       case 'asis-open-menu':
         state.asisHomeSubview = 'menu';
@@ -1608,9 +1645,9 @@
     }
   });
 
-  // Keyboard support for PIN entry (TO-BE step 5 & AS-IS step 8 manual menu)
+  // Keyboard support for PIN entry (TO-BE step 6 & AS-IS step 8 manual menu)
   window.addEventListener('keydown', (event) => {
-    const isTobePin = state.mode === 'tobe' && state.tobeStep === 4;
+    const isTobePin = state.mode === 'tobe' && state.tobeStep === 5;
     const isAsisPin = state.mode === 'asis' && state.asisStep === 7 && state.asisHomeSubview === 'pin';
     if (!isTobePin && !isAsisPin) return;
     if (event.target.tagName === 'INPUT') return;
