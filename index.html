@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Активация карты: AS-IS vs. TO-BE (ДБО) — Интерактивный прототип</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='6' width='28' height='20' rx='4' fill='%23ffffff' stroke='%231f2933' stroke-width='2.5'/%3E%3Crect x='6' y='12' width='8' height='5' rx='1' fill='%231f2933'/%3E%3Cline x1='6' y1='21' x2='20' y2='21' stroke='%231f2933' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <span class="wire-tag">LOW-FI ПРОТОТИП</span>
+        <h1 class="app-title">Активация карты: AS-IS vs. TO-BE (ДБО)</h1>
+      </div>
+
+      <nav class="mode-switcher" role="tablist" aria-label="Режим просмотра прототипа">
+        <button
+          type="button"
+          class="mode-btn is-active"
+          data-mode="compare"
+          role="tab"
+          aria-selected="true"
+        >
+          Сравнение (AS-IS vs. TO-BE)
+        </button>
+        <button
+          type="button"
+          class="mode-btn"
+          data-mode="asis"
+          role="tab"
+          aria-selected="false"
+        >
+          Пройти AS-IS
+        </button>
+        <button
+          type="button"
+          class="mode-btn"
+          data-mode="tobe"
+          role="tab"
+          aria-selected="false"
+        >
+          Пройти TO-BE
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app-main" id="app-root" aria-live="polite"></main>
+
+  <footer class="app-footer">
+    <div class="footer-inner">
+      <span>Схематичный wireframe-прототип для демонстрации целевого процесса активации карты в ДБО</span>
+      <span class="footer-hint">Клик по любой карточке на дорожке открывает соответствующий шаг в симуляторе</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
