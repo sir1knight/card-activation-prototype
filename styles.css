@@ -1365,7 +1365,7 @@ button {
 
 .card-sleeve__pin-banner {
   border-radius: 8px;
-  padding: 9px 10px;
+  padding: 10px;
   border: 1.5px dashed var(--success-text);
   background: var(--success-bg);
   color: var(--success-text);
@@ -1373,9 +1373,29 @@ button {
   font-weight: 700;
   line-height: 1.35;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
   gap: 8px;
+}
+
+.card-sleeve__pin-btn {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1.5px solid var(--ink);
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  transition: opacity 0.15s ease, transform 0.08s ease;
+}
+
+.card-sleeve__pin-btn:hover {
+  opacity: 0.9;
+}
+
+.card-sleeve__pin-btn:active {
+  transform: translateY(1px);
 }
 
 .pin-dots {
