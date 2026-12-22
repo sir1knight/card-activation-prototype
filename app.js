@@ -112,6 +112,20 @@
         {
           id: 'asis-8',
           stepNumber: 8,
+          title: 'ДБО: код-пароль входа',
+          shortDesc: 'Установка 4-значного код-пароля приложения',
+          env: 'ДБО',
+          smsCount: 3,
+          smsBadge: null,
+          miniWire: 'passcode',
+          noteTitle: 'Установка код-пароля приложения',
+          noteText:
+            'После подтверждения входа по OTP клиент задаёт код-пароль для последующего быстрого входа в ДБО (не путать с ПИН-кодом карты).',
+          noteBadge: null,
+        },
+        {
+          id: 'asis-9',
+          stepNumber: 9,
           title: 'ДБО: главная',
           shortDesc: 'Карта на главном экране, нет подсказки про ПИН',
           env: 'ДБО',
@@ -198,6 +212,20 @@
         {
           id: 'tobe-5',
           stepNumber: 5,
+          title: 'ДБО: код-пароль входа',
+          shortDesc: 'Установка 4-значного код-пароля приложения',
+          env: 'ДБО',
+          smsCount: 2,
+          smsBadge: null,
+          miniWire: 'passcode',
+          noteTitle: 'Установка код-пароля приложения',
+          noteText:
+            'После подтверждения входа по OTP клиент задаёт код-пароль для быстрого входа в ДБО и сразу переходит к подписанию документов по карте.',
+          noteBadge: null,
+        },
+        {
+          id: 'tobe-6',
+          stepNumber: 6,
           title: 'ДБО: подписание документов',
           shortDesc: 'Подписание и активация прямо в приложении',
           env: 'ДБО',
@@ -211,8 +239,8 @@
           noteBadge: { text: '0 веб-экранов · без лишней OTP-SMS', tone: 'success' },
         },
         {
-          id: 'tobe-6',
-          stepNumber: 6,
+          id: 'tobe-7',
+          stepNumber: 7,
           title: 'ДБО: установка ПИН-кода',
           shortDesc: 'Задать 4 цифры сразу или «Пропустить»',
           env: 'ДБО',
@@ -222,23 +250,23 @@
           miniWire: 'pin',
           noteTitle: 'Проактивная настройка ПИН-кода',
           noteText:
-            'Сразу после активации клиенту предлагается задать ПИН-код. Есть ненавязчивая опция «Пропустить», чтобы не блокировать вход.',
+            'Сразу после активации клиенту предлагается задать ПИН-код карты. Есть ненавязчивая опция «Пропустить», чтобы не блокировать вход.',
           noteBadge: { text: 'Снимает боль поиска ПИН в меню', tone: 'success' },
         },
         {
-          id: 'tobe-7',
-          stepNumber: 7,
+          id: 'tobe-8',
+          stepNumber: 8,
           title: 'ДБО: главная',
           shortDesc: 'Карта активна, доступны баланс и пополнение',
           env: 'ДБО',
           smsCount: 2,
           smsBadge: null,
-          goodBadge: { text: 'Готово за 7 шагов', tone: 'success' },
+          goodBadge: { text: 'Готово за 8 шагов', tone: 'success' },
           miniWire: 'home-tobe',
           noteTitle: 'Клиент сразу в ДБО с активной картой',
           noteText:
             'Баланс, пополнение и статус ПИН-кода видны сразу. Конверсия в активного пользователя ДБО существенно выше.',
-          noteBadge: { text: 'Итог: 2 SMS · 3 среды · 7 экранов', tone: 'success' },
+          noteBadge: { text: 'Итог: 2 SMS · 3 среды · 8 экранов', tone: 'success' },
         },
       ],
     },
@@ -258,6 +286,9 @@
     phoneInput: '+7 (999) 123-45-67',
     pinDigits: '',
     pinStatus: 'saved', // 'saved' | 'skipped'
+    asisPasscode: '',
+    tobePasscode: '',
+    biometricsEnabled: true,
     asisHomeSubview: 'home', // 'home' | 'menu' | 'pin'
     asisPinDigits: '',
     asisPinSet: false,
@@ -303,6 +334,7 @@
       state.asisDocExpanded = false;
       state.asisOtpWeb = '';
       state.asisOtpDbo = '';
+      state.asisPasscode = '';
       state.asisHomeSubview = 'home';
       state.asisPinDigits = '';
       state.asisPinSet = false;
@@ -311,6 +343,7 @@
       state.tobeConsent = true;
       state.tobeDocExpanded = false;
       state.tobeOtpDbo = '';
+      state.tobePasscode = '';
       state.pinDigits = '';
       state.pinStatus = 'saved';
     }
@@ -375,6 +408,13 @@
           <div class="mini-wire">
             <div class="mini-wire__bar mini-wire__bar--short"></div>
             <div class="mini-wire__box">+7 (999) •••</div>
+            <div class="mini-wire__cta"></div>
+          </div>`;
+      case 'passcode':
+        return `
+          <div class="mini-wire">
+            <div class="mini-wire__bar"></div>
+            <div class="mini-wire__box">Код [ • • • • ]</div>
             <div class="mini-wire__cta"></div>
           </div>`;
       case 'pin':
@@ -547,9 +587,9 @@
             <div class="kpi-card">
               <span class="kpi-card__label">Экранов / шагов</span>
               <div class="kpi-card__values">
-                <span class="kpi-old">8</span>
+                <span class="kpi-old">9</span>
                 <span class="kpi-arrow">→</span>
-                <span class="kpi-new">7</span>
+                <span class="kpi-new">8</span>
               </div>
               <span class="badge badge--success" style="width: fit-content;">3 среды вместо 4</span>
             </div>
@@ -588,8 +628,8 @@
                 </tr>
                 <tr>
                   <td>Количество экранов/шагов</td>
-                  <td><span class="badge badge--mono">8 шагов · 4 среды</span></td>
-                  <td><span class="badge badge--success badge--mono">7 шагов · 3 среды</span></td>
+                  <td><span class="badge badge--mono">9 шагов · 4 среды</span></td>
+                  <td><span class="badge badge--success badge--mono">8 шагов · 3 среды</span></td>
                   <td>Короче путь (SMS → App Store → ДБО)</td>
                 </tr>
                 <tr>
@@ -636,6 +676,52 @@
         <span>Мобильный банк</span>
         <span class="env-pill">ДБО</span>
       </div>`;
+  }
+
+  function renderPasscodeScreen(scenarioId) {
+    const isAsis = scenarioId === 'asis';
+    const digits = isAsis ? state.asisPasscode : state.tobePasscode;
+    const quickAction = isAsis ? 'asis-passcode-quickfill' : 'tobe-passcode-quickfill';
+    const saveAction = isAsis ? 'asis-save-passcode' : 'tobe-save-passcode';
+    const dots = [0, 1, 2, 3]
+      .map((i) => {
+        const ch = digits[i] || '';
+        return `<div class="pin-dot ${ch ? 'is-filled' : ''}">${ch ? '•' : ''}</div>`;
+      })
+      .join('');
+
+    return `
+      <div class="badge badge--wrap">Безопасность входа в приложение ДБО</div>
+      <h3 class="wf-title">Придумайте код-пароль</h3>
+      <p class="wf-subtitle">4 цифры для быстрого входа в мобильный банк (не ПИН-код карты).</p>
+
+      <div class="pin-dots" aria-label="Поле ввода 4 цифр код-пароля">
+        ${dots}
+      </div>
+
+      <div style="display: flex; justify-content: center;">
+        <button type="button" class="autofill-chip" data-action="${quickAction}">
+          Быстрый ввод: <code>2580</code>
+        </button>
+      </div>
+
+      <div class="mini-keypad" aria-label="Цифровая клавиатура код-пароля">
+        ${['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '⌫']
+          .map((key) => `<button type="button" class="keypad-btn" data-pin-key="${key}">${key}</button>`)
+          .join('')}
+      </div>
+
+      <label class="wf-checkbox" style="padding: 6px 9px;">
+        <input type="checkbox" data-action="toggle-biometrics" ${state.biometricsEnabled ? 'checked' : ''} />
+        <span>Использовать Face ID / Touch ID для входа</span>
+      </label>
+
+      <div class="phone-footer-actions">
+        <button type="button" class="btn btn--full" data-action="${saveAction}">
+          Сохранить код-пароль
+        </button>
+      </div>
+    `;
   }
 
   function renderAsisScreen(stepIndex) {
@@ -862,8 +948,12 @@
           </div>
         `;
 
-      // Шаг 8: ДБО: главная (Боль: нет подсказки про ПИН; пункт «Установка ПИН-кода» спрятан в «Меню ···»)
+      // Шаг 8: ДБО: установка код-пароля приложения
       case 7:
+        return renderPasscodeScreen('asis');
+
+      // Шаг 9: ДБО: главная (Боль: нет подсказки про ПИН; пункт «Установка ПИН-кода» спрятан в «Меню ···»)
+      case 8:
       default: {
         if (state.asisHomeSubview === 'menu') {
           return `
@@ -990,7 +1080,7 @@
 
           <div class="wf-card wf-card--dashed">
             <span class="wf-subtitle">
-              Итог AS-IS: пройдено <strong>8 экранов</strong>, <strong>4 среды</strong>, отправлено <strong>3 SMS</strong>.
+              Итог AS-IS: пройдено <strong>9 экранов</strong>, <strong>4 среды</strong>, отправлено <strong>3 SMS</strong>.
             </span>
           </div>
 
@@ -1129,8 +1219,12 @@
           </div>
         `;
 
-      // Шаг 5: ДБО: подписание документов по карте (SMS: 2)
+      // Шаг 5: ДБО: установка код-пароля приложения
       case 4:
+        return renderPasscodeScreen('tobe');
+
+      // Шаг 6: ДБО: подписание документов по карте (SMS: 2)
+      case 5:
         return `
           <div class="badge badge--success badge--wrap">Подписание в ДБО · без дополнительной SMS</div>
           <h3 class="wf-title">Подпишите документы по карте</h3>
@@ -1179,8 +1273,8 @@
           </div>
         `;
 
-      // Шаг 6: ДБО: установка ПИН-кода (Сохранить ПИН / Пропустить)
-      case 5: {
+      // Шаг 7: ДБО: установка ПИН-кода (Сохранить ПИН / Пропустить)
+      case 6: {
         const dots = [0, 1, 2, 3]
           .map((i) => {
             const ch = state.pinDigits[i] || '';
@@ -1220,8 +1314,8 @@
         `;
       }
 
-      // Шаг 7: ДБО: главная
-      case 6:
+      // Шаг 8: ДБО: главная
+      case 7:
       default: {
         const pinSaved = state.pinStatus === 'saved';
         return `
@@ -1259,7 +1353,7 @@
           <div class="wf-card wf-card--dashed">
             <strong style="font-size: 12px;">Пилотный сценарий TO-BE завершён</strong>
             <span class="wf-subtitle">
-              Итого: <strong>2 SMS</strong> (−33%), <strong>3 среды</strong>, <strong>7 экранов</strong>, без веб-этапа.
+              Итого: <strong>2 SMS</strong> (−33%), <strong>3 среды</strong>, <strong>8 экранов</strong>, без веб-этапа.
             </span>
           </div>
 
@@ -1483,10 +1577,14 @@
     const pinKeyBtn = event.target.closest('[data-pin-key]');
     if (pinKeyBtn) {
       const key = pinKeyBtn.dataset.pinKey;
-      const pinField =
-        state.mode === 'asis' && state.asisStep === 7 && state.asisHomeSubview === 'pin'
-          ? 'asisPinDigits'
-          : 'pinDigits';
+      let pinField = 'pinDigits';
+      if (state.mode === 'asis' && state.asisStep === 7) {
+        pinField = 'asisPasscode';
+      } else if (state.mode === 'asis' && state.asisStep === 8 && state.asisHomeSubview === 'pin') {
+        pinField = 'asisPinDigits';
+      } else if (state.mode === 'tobe' && state.tobeStep === 4) {
+        pinField = 'tobePasscode';
+      }
       if (key === 'C') {
         state[pinField] = '';
       } else if (key === '⌫') {
@@ -1510,12 +1608,12 @@
         goToStep(currentScenario, currentIdx + 1);
         break;
       case 'prev':
-        if (currentScenario === 'asis' && state.asisStep === 7 && state.asisHomeSubview === 'pin') {
+        if (currentScenario === 'asis' && state.asisStep === 8 && state.asisHomeSubview === 'pin') {
           state.asisHomeSubview = 'menu';
           render();
           break;
         }
-        if (currentScenario === 'asis' && state.asisStep === 7 && state.asisHomeSubview === 'menu') {
+        if (currentScenario === 'asis' && state.asisStep === 8 && state.asisHomeSubview === 'menu') {
           state.asisHomeSubview = 'home';
           render();
           break;
@@ -1562,11 +1660,31 @@
         }
         goToStep('asis', 7);
         break;
+      case 'asis-passcode-quickfill':
+        state.asisPasscode = '2580';
+        render();
+        break;
+      case 'asis-save-passcode':
+        if (state.asisPasscode.length < 4) {
+          state.asisPasscode = '2580';
+        }
+        goToStep('asis', 8);
+        break;
       case 'tobe-confirm-dbo-otp':
         if (!state.tobeOtpDbo.trim()) {
           state.tobeOtpDbo = '5904';
         }
         goToStep('tobe', 4);
+        break;
+      case 'tobe-passcode-quickfill':
+        state.tobePasscode = '2580';
+        render();
+        break;
+      case 'tobe-save-passcode':
+        if (state.tobePasscode.length < 4) {
+          state.tobePasscode = '2580';
+        }
+        goToStep('tobe', 5);
         break;
       case 'tobe-sign':
         if (!state.tobeConsent) {
@@ -1574,7 +1692,7 @@
           render();
           return;
         }
-        goToStep('tobe', 5);
+        goToStep('tobe', 6);
         break;
       case 'pin-quickfill':
         state.pinDigits = '1234';
@@ -1585,14 +1703,14 @@
           state.pinDigits = '1234';
         }
         state.pinStatus = 'saved';
-        goToStep('tobe', 6);
+        goToStep('tobe', 7);
         break;
       case 'tobe-skip-pin':
         state.pinStatus = 'skipped';
-        goToStep('tobe', 6);
+        goToStep('tobe', 7);
         break;
       case 'back-to-pin':
-        goToStep('tobe', 5);
+        goToStep('tobe', 6);
         break;
       case 'asis-open-menu':
         state.asisHomeSubview = 'menu';
@@ -1642,17 +1760,28 @@
       state.tobeConsent = checkbox.checked;
       state.validationError = '';
       render();
+    } else if (checkbox.dataset.action === 'toggle-biometrics') {
+      state.biometricsEnabled = checkbox.checked;
+      render();
     }
   });
 
-  // Keyboard support for PIN entry (TO-BE step 6 & AS-IS step 8 manual menu)
+  // Keyboard support for passcode & PIN entry screens
   window.addEventListener('keydown', (event) => {
-    const isTobePin = state.mode === 'tobe' && state.tobeStep === 5;
-    const isAsisPin = state.mode === 'asis' && state.asisStep === 7 && state.asisHomeSubview === 'pin';
-    if (!isTobePin && !isAsisPin) return;
     if (event.target.tagName === 'INPUT') return;
 
-    const pinField = isAsisPin ? 'asisPinDigits' : 'pinDigits';
+    let pinField = null;
+    if (state.mode === 'asis' && state.asisStep === 7) {
+      pinField = 'asisPasscode';
+    } else if (state.mode === 'asis' && state.asisStep === 8 && state.asisHomeSubview === 'pin') {
+      pinField = 'asisPinDigits';
+    } else if (state.mode === 'tobe' && state.tobeStep === 4) {
+      pinField = 'tobePasscode';
+    } else if (state.mode === 'tobe' && state.tobeStep === 6) {
+      pinField = 'pinDigits';
+    }
+    if (!pinField) return;
+
     if (/^[0-9]$/.test(event.key) && state[pinField].length < 4) {
       state[pinField] += event.key;
       render();
