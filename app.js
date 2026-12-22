@@ -127,7 +127,7 @@
           id: 'asis-9',
           stepNumber: 9,
           title: 'ДБО: главная',
-          shortDesc: 'Карта на главном экране, нет подсказки про ПИН',
+          shortDesc: 'Список карт без подсказки про ПИН-код',
           env: 'ДБО',
           smsCount: 3,
           smsBadge: null,
@@ -135,7 +135,7 @@
           miniWire: 'home-asis',
           noteTitle: 'Незавершённый онбординг карты',
           noteText:
-            'На главном экране нет подсказки об установке ПИН-кода — клиенту приходится искать настройку самостоятельно в меню.',
+            'На главной «Карты» и на рубашке карты нет подсказки об установке ПИН-кода — клиенту нужно провалиться в карту, открыть «Меню ···» и найти «Установка ПИН-кода» вручную.',
           noteBadge: {
             text: 'Боль: клиенту нужно самому искать установку ПИН-кода в меню',
             tone: 'danger',
@@ -144,11 +144,153 @@
       ],
     },
 
+    tobe1: {
+      id: 'tobe1',
+      shortName: 'TO-BE · Этап 1',
+      title: 'TO-BE · Этап 1: ДБО + ПИН с главной и рубашки карты',
+      subtitle: 'Активация в ДБО без браузера; на главной «Установите ПИН-код» → рубашка карты → установка ПИН',
+      totalSms: 2,
+      environments: ['SMS', 'App Store', 'ДБО'],
+      steps: [
+        {
+          id: 'tobe1-1',
+          stepNumber: 1,
+          title: 'SMS со ссылкой на ДБО',
+          shortDesc: '«Установите приложение и активируйте карту»',
+          env: 'SMS',
+          smsCount: 1,
+          smsBadge: { text: 'SMS #1 · Ссылка в ДБО', tone: 'success' },
+          miniWire: 'sms',
+          noteTitle: 'Стартовая SMS ведёт сразу в приложение',
+          noteText:
+            'Клиент получает SMS «Установите приложение и активируйте карту» со ссылкой на установку ДБО — без веб-страницы в браузере.',
+          noteBadge: { text: 'Сразу в App Store · без браузера', tone: 'success' },
+        },
+        {
+          id: 'tobe1-2',
+          stepNumber: 2,
+          title: 'App Store',
+          shortDesc: 'Прямой переход из SMS к установке ДБО',
+          env: 'App Store',
+          smsCount: 1,
+          smsBadge: null,
+          goodBadge: { text: 'Минуя веб-этап', tone: 'success' },
+          miniWire: 'store',
+          noteTitle: 'Прямой переход в магазин приложений',
+          noteText:
+            'Из SMS клиент сразу попадает в App Store. Нет промежуточного веб-сайта и точки отвала.',
+          noteBadge: { text: '0 веб-экранов · нет потери конверсии', tone: 'success' },
+        },
+        {
+          id: 'tobe1-3',
+          stepNumber: 3,
+          title: 'ДБО: ввод телефона',
+          shortDesc: 'Экран входа в мобильное приложение',
+          env: 'ДБО',
+          smsCount: 1,
+          smsBadge: null,
+          miniWire: 'phone',
+          noteTitle: 'Авторизация в ДБО',
+          noteText:
+            'Клиент вводит номер телефона — единый вход сразу для приложения и активации карты.',
+          noteBadge: null,
+        },
+        {
+          id: 'tobe1-4',
+          stepNumber: 4,
+          title: 'ДБО: подтверждение входа',
+          shortDesc: 'Единственный OTP-код за весь путь',
+          env: 'ДБО',
+          smsCount: 2,
+          smsBadge: { text: 'SMS #2 · Единственный OTP', tone: 'success' },
+          miniWire: 'otp',
+          noteTitle: 'Единственный OTP за весь путь',
+          noteText:
+            'Подтверждение входа даёт доверенную сессию ДБО для подписания документов по карте — дополнительная OTP-SMS для веба не нужна.',
+          noteBadge: { text: 'Всего 2 SMS вместо 3 (−33%)', tone: 'success' },
+        },
+        {
+          id: 'tobe1-5',
+          stepNumber: 5,
+          title: 'ДБО: код-пароль входа',
+          shortDesc: 'Установка 4-значного код-пароля приложения',
+          env: 'ДБО',
+          smsCount: 2,
+          smsBadge: null,
+          miniWire: 'passcode',
+          noteTitle: 'Установка код-пароля приложения',
+          noteText:
+            'После подтверждения входа по OTP клиент задаёт код-пароль для быстрого входа в ДБО.',
+          noteBadge: null,
+        },
+        {
+          id: 'tobe1-6',
+          stepNumber: 6,
+          title: 'ДБО: подписание документов',
+          shortDesc: 'Подписание и активация прямо в приложении',
+          env: 'ДБО',
+          smsCount: 2,
+          smsBadge: null,
+          goodBadge: { text: 'Внутри ДБО · без доп. SMS', tone: 'success' },
+          miniWire: 'docs',
+          noteTitle: 'Активация в ДБО без веб-этапа',
+          noteText:
+            'Документы подписываются внутри ДБО. На Этапе 1 клиент сразу переходит на главную «Карты» с явной подсказкой про ПИН-код.',
+          noteBadge: { text: '0 веб-экранов · без лишней OTP-SMS', tone: 'success' },
+        },
+        {
+          id: 'tobe1-7',
+          stepNumber: 7,
+          title: 'ДБО: главная («Карты»)',
+          shortDesc: 'На карте написано «Установите ПИН-код»',
+          env: 'ДБО',
+          smsCount: 2,
+          smsBadge: null,
+          goodBadge: { text: 'Подсказка «Установите ПИН-код»', tone: 'success' },
+          miniWire: 'home-pin-hint',
+          noteTitle: 'Заметный призыв на главной «Карты»',
+          noteText:
+            'В отличие от AS-IS, прямо на плашке карты на главной отображается «Установите ПИН-код». Клик по карте ведёт на страницу с рубашкой карты.',
+          noteBadge: { text: 'Этап 1 · ПИН виден на главной', tone: 'success' },
+        },
+        {
+          id: 'tobe1-8',
+          stepNumber: 8,
+          title: 'ДБО: рубашка карты',
+          shortDesc: 'На рубашке: «Установите ПИН-код, чтобы пользоваться картой»',
+          env: 'ДБО',
+          smsCount: 2,
+          smsBadge: null,
+          goodBadge: { text: 'Клик по рубашке → ПИН', tone: 'success' },
+          miniWire: 'sleeve',
+          noteTitle: 'Призыв прямо на рубашке карты',
+          noteText:
+            'На странице карты прямо на рубашке написано «Установите ПИН-код, чтобы пользоваться картой». По клику клиент сразу проваливается на установку ПИН-кода (не нужно искать меню).',
+          noteBadge: { text: 'Без поиска в меню · 1 клик до ПИН', tone: 'success' },
+        },
+        {
+          id: 'tobe1-9',
+          stepNumber: 9,
+          title: 'ДБО: установка ПИН-кода',
+          shortDesc: 'Ввод 4 цифр ПИН-кода и готовность карты',
+          env: 'ДБО',
+          smsCount: 2,
+          smsBadge: null,
+          goodBadge: { text: 'Этап 1 · Карта готова', tone: 'success' },
+          miniWire: 'pin',
+          noteTitle: 'Завершение Этапа 1',
+          noteText:
+            'Клиент задаёт 4 цифры ПИН-кода. На Этапе 2 этот экран переносится сразу после подписания документов, сокращая путь ещё на 1 шаг.',
+          noteBadge: { text: 'Этап 1: 2 SMS · 3 среды · 9 шагов', tone: 'success' },
+        },
+      ],
+    },
+
     tobe: {
       id: 'tobe',
-      shortName: 'TO-BE',
-      title: 'TO-BE: Пилот в ДБО',
-      subtitle: 'Весь процесс активации и установки ПИН-кода внутри мобильного банка',
+      shortName: 'TO-BE · Этап 2',
+      title: 'TO-BE · Этап 2 (Целевой): ПИН сразу в потоке',
+      subtitle: 'Активация и установка ПИН-кода сразу после подписания внутри ДБО',
       totalSms: 2,
       environments: ['SMS', 'App Store', 'ДБО'],
       steps: [
@@ -250,46 +392,54 @@
           miniWire: 'pin',
           noteTitle: 'Проактивная настройка ПИН-кода',
           noteText:
-            'Сразу после активации клиенту предлагается задать ПИН-код карты. Есть ненавязчивая опция «Пропустить», чтобы не блокировать вход.',
+            'Сразу после активации клиенту предлагается задать ПИН-код карты. Есть ненавязчивая опция «Пропустить» (тогда на главной останется подсказка из Этапа 1).',
           noteBadge: { text: 'Снимает боль поиска ПИН в меню', tone: 'success' },
         },
         {
           id: 'tobe-8',
           stepNumber: 8,
-          title: 'ДБО: главная',
-          shortDesc: 'Карта активна, доступны баланс и пополнение',
+          title: 'ДБО: главная («Карты»)',
+          shortDesc: 'Карта активна и готова к работе',
           env: 'ДБО',
           smsCount: 2,
           smsBadge: null,
           goodBadge: { text: 'Готово за 8 шагов', tone: 'success' },
           miniWire: 'home-tobe',
-          noteTitle: 'Клиент сразу в ДБО с активной картой',
+          noteTitle: 'Клиент сразу в ДБО с готовой картой',
           noteText:
-            'Баланс, пополнение и статус ПИН-кода видны сразу. Конверсия в активного пользователя ДБО существенно выше.',
-          noteBadge: { text: 'Итог: 2 SMS · 3 среды · 8 экранов', tone: 'success' },
+            'На главной «Карты» карта активна и готова к оплате. Если ПИН был пропущен — сохраняется точка входа с главной и с рубашки карты.',
+          noteBadge: { text: 'Целевой итог: 2 SMS · 3 среды · 8 экранов', tone: 'success' },
         },
       ],
     },
   };
 
   const state = {
-    mode: 'compare', // 'compare' | 'asis' | 'tobe'
+    mode: 'compare', // 'compare' | 'asis' | 'tobe1' | 'tobe'
     asisStep: 0,
+    tobe1Step: 0,
     tobeStep: 0,
     asisConsent: true,
+    tobe1Consent: true,
     tobeConsent: true,
     asisDocExpanded: false,
+    tobe1DocExpanded: false,
     tobeDocExpanded: false,
     asisOtpWeb: '',
     asisOtpDbo: '',
+    tobe1OtpDbo: '',
     tobeOtpDbo: '',
     phoneInput: '+7 (999) 123-45-67',
-    pinDigits: '',
-    pinStatus: 'saved', // 'saved' | 'skipped'
     asisPasscode: '',
+    tobe1Passcode: '',
     tobePasscode: '',
     biometricsEnabled: true,
-    asisHomeSubview: 'home', // 'home' | 'menu' | 'pin'
+    pinDigits: '',
+    pinStatus: 'saved', // 'saved' | 'skipped'
+    tobeHomeSubview: 'home', // 'home' | 'card'
+    tobe1PinDigits: '',
+    tobe1PinSaved: false,
+    asisHomeSubview: 'home', // 'home' | 'card' | 'menu' | 'pin'
     asisPinDigits: '',
     asisPinSet: false,
     validationError: '',
@@ -306,12 +456,29 @@
       .replace(/"/g, '&quot;');
   }
 
+  function getStepIndex(scenarioId) {
+    if (scenarioId === 'asis') return state.asisStep;
+    if (scenarioId === 'tobe1') return state.tobe1Step;
+    return state.tobeStep;
+  }
+
+  function setStepIndex(scenarioId, idx) {
+    if (scenarioId === 'asis') {
+      state.asisStep = idx;
+      state.asisHomeSubview = 'home';
+    } else if (scenarioId === 'tobe1') {
+      state.tobe1Step = idx;
+    } else if (scenarioId === 'tobe') {
+      state.tobeStep = idx;
+      state.tobeHomeSubview = 'home';
+    }
+  }
+
   function setMode(newMode, targetStep) {
     state.mode = newMode;
     state.validationError = '';
-    if (typeof targetStep === 'number') {
-      if (newMode === 'asis') state.asisStep = targetStep;
-      if (newMode === 'tobe') state.tobeStep = targetStep;
+    if (typeof targetStep === 'number' && SCENARIOS[newMode]) {
+      setStepIndex(newMode, targetStep);
     }
     updateHeaderTabs();
     render();
@@ -338,6 +505,14 @@
       state.asisHomeSubview = 'home';
       state.asisPinDigits = '';
       state.asisPinSet = false;
+    } else if (scenarioId === 'tobe1') {
+      state.tobe1Step = 0;
+      state.tobe1Consent = true;
+      state.tobe1DocExpanded = false;
+      state.tobe1OtpDbo = '';
+      state.tobe1Passcode = '';
+      state.tobe1PinDigits = '';
+      state.tobe1PinSaved = false;
     } else {
       state.tobeStep = 0;
       state.tobeConsent = true;
@@ -346,20 +521,17 @@
       state.tobePasscode = '';
       state.pinDigits = '';
       state.pinStatus = 'saved';
+      state.tobeHomeSubview = 'home';
     }
     render();
   }
 
   function goToStep(scenarioId, nextIndex) {
     const scenario = SCENARIOS[scenarioId];
+    if (!scenario) return;
     const bounded = Math.max(0, Math.min(scenario.steps.length - 1, nextIndex));
     state.validationError = '';
-    if (scenarioId === 'asis') {
-      state.asisStep = bounded;
-      state.asisHomeSubview = 'home';
-    } else {
-      state.tobeStep = bounded;
-    }
+    setStepIndex(scenarioId, bounded);
     render();
   }
 
@@ -428,14 +600,28 @@
         return `
           <div class="mini-wire">
             <div class="mini-wire__bar mini-wire__bar--short"></div>
-            <div class="mini-wire__box">Карта · ПИН ?</div>
+            <div class="mini-wire__box">Карты · ПИН ?</div>
             <div class="mini-wire__bar mini-wire__bar--full"></div>
+          </div>`;
+      case 'home-pin-hint':
+        return `
+          <div class="mini-wire">
+            <div class="mini-wire__bar mini-wire__bar--short"></div>
+            <div class="mini-wire__box">Установите ПИН</div>
+            <div class="mini-wire__bar mini-wire__bar--full"></div>
+          </div>`;
+      case 'sleeve':
+        return `
+          <div class="mini-wire">
+            <div class="mini-wire__bar mini-wire__bar--short"></div>
+            <div class="mini-wire__box">Рубашка: ПИН →</div>
+            <div class="mini-wire__cta"></div>
           </div>`;
       case 'home-tobe':
         return `
           <div class="mini-wire">
             <div class="mini-wire__bar mini-wire__bar--short"></div>
-            <div class="mini-wire__box">Карта · Готова ✓</div>
+            <div class="mini-wire__box">Карты · Готова ✓</div>
             <div class="mini-wire__bar mini-wire__bar--full"></div>
           </div>`;
       default:
@@ -444,7 +630,7 @@
   }
 
   /* ========================================================================
-     Render: Comparison View (AS-IS vs TO-BE Swimlanes + Summary Dashboard)
+     Render: Comparison View (3 Swimlanes + Summary Dashboard)
      ======================================================================== */
   function renderSwimlane(scenario) {
     const isAsis = scenario.id === 'asis';
@@ -512,13 +698,11 @@
           </div>
           <div class="swimlane__meta">
             <span class="badge badge--mono badge--${smsTone}">${scenario.totalSms} SMS</span>
-            <span class="badge badge--mono badge--${envTone}">${scenario.environments.length} ${
-              scenario.environments.length === 2 ? 'среды' : 'среды'
-            }: ${scenario.environments.join(' → ')}</span>
+            <span class="badge badge--mono badge--${envTone}">${scenario.environments.length} среды: ${scenario.environments.join(' → ')}</span>
             <span class="badge badge--mono">${scenario.steps.length} экранов</span>
             <button
               type="button"
-              class="btn btn--sm ${isAsis ? 'btn--secondary' : ''}"
+              class="btn btn--sm ${scenario.id === 'tobe' ? '' : 'btn--secondary'}"
               data-open-scenario="${scenario.id}"
               data-open-step="0"
             >
@@ -538,16 +722,16 @@
       <div class="compare-layout">
         <div class="compare-intro">
           <p class="compare-intro__text">
-            <strong>Демонстрация пути клиента:</strong> сравните текущий сценарий (веб + ДБО) и целевой пилот (только в ДБО).
-            Нажмите на любую карточку экрана или кнопку <strong>«Пройти»</strong>, чтобы запустить интерактивный симулятор.
+            <strong>Демонстрация пути клиента:</strong> сравните текущий процесс (AS-IS), промежуточный <strong>TO-BE · Этап 1</strong> (подсказка «Установите ПИН-код» на главной и на рубашке карты) и целевой <strong>TO-BE · Этап 2</strong> (ПИН сразу в потоке активации).
           </p>
           <div class="legend-row">
             <span class="badge badge--danger">Проблемная зона / лишняя SMS (AS-IS)</span>
-            <span class="badge badge--success">Преимущество / целевой шаг (TO-BE)</span>
+            <span class="badge badge--success">Улучшение / целевой шаг (TO-BE)</span>
           </div>
         </div>
 
         ${renderSwimlane(SCENARIOS.asis)}
+        ${renderSwimlane(SCENARIOS.tobe1)}
         ${renderSwimlane(SCENARIOS.tobe)}
 
         <section class="summary-panel" aria-label="Итоговое сравнение AS-IS и TO-BE">
@@ -557,8 +741,11 @@
               <button type="button" class="btn btn--secondary btn--sm" data-open-scenario="asis" data-open-step="0">
                 Симулятор AS-IS
               </button>
+              <button type="button" class="btn btn--secondary btn--sm" data-open-scenario="tobe1" data-open-step="0">
+                TO-BE · Этап 1
+              </button>
               <button type="button" class="btn btn--sm" data-open-scenario="tobe" data-open-step="0">
-                Симулятор TO-BE
+                TO-BE · Этап 2
               </button>
             </div>
           </div>
@@ -571,7 +758,7 @@
                 <span class="kpi-arrow">→</span>
                 <span class="kpi-new">2 SMS</span>
               </div>
-              <span class="badge badge--success" style="width: fit-content;">−33% (без OTP в вебе)</span>
+              <span class="badge badge--success" style="width: fit-content;">−33% уже на Этапе 1</span>
             </div>
 
             <div class="kpi-card">
@@ -589,17 +776,17 @@
               <div class="kpi-card__values">
                 <span class="kpi-old">9</span>
                 <span class="kpi-arrow">→</span>
-                <span class="kpi-new">8</span>
+                <span class="kpi-new">9 → 8</span>
               </div>
-              <span class="badge badge--success" style="width: fit-content;">3 среды вместо 4</span>
+              <span class="badge badge--success" style="width: fit-content;">Этап 1 (9) · Этап 2 (8)</span>
             </div>
 
             <div class="kpi-card">
               <span class="kpi-card__label">Установка ПИН-кода</span>
-              <div class="kpi-card__values" style="font-family: var(--font-sans); font-size: 14px;">
-                <span class="kpi-new">Сразу после подписания</span>
+              <div class="kpi-card__values" style="font-family: var(--font-sans); font-size: 13px;">
+                <span class="kpi-new">Рубашка (Э1) → Поток (Э2)</span>
               </div>
-              <span class="badge badge--success" style="width: fit-content;">С опцией «Пропустить»</span>
+              <span class="badge badge--success" style="width: fit-content;">Без поиска в меню</span>
             </div>
           </div>
 
@@ -609,34 +796,34 @@
                 <tr>
                   <th>Метрика / этап</th>
                   <th>AS-IS (Как сейчас)</th>
-                  <th>TO-BE (Пилот в ДБО)</th>
-                  <th>Эффект</th>
+                  <th>TO-BE · Этап 1</th>
+                  <th>TO-BE · Этап 2 (Целевой)</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>Количество SMS</td>
                   <td><span class="badge badge--danger badge--mono">3 SMS</span></td>
-                  <td><span class="badge badge--success badge--mono">2 SMS</span></td>
-                  <td><span class="badge badge--success">−33% (убрана лишняя OTP-SMS в браузере)</span></td>
+                  <td><span class="badge badge--success badge--mono">2 SMS (−33%)</span></td>
+                  <td><span class="badge badge--success badge--mono">2 SMS (−33%)</span></td>
                 </tr>
                 <tr>
                   <td>Веб-этап (браузер)</td>
                   <td><span class="badge badge--warn">2 экрана</span></td>
                   <td><span class="badge badge--success">0 экранов</span></td>
-                  <td>Нет переключения в браузер и потери конверсии</td>
+                  <td><span class="badge badge--success">0 экранов</span></td>
                 </tr>
                 <tr>
                   <td>Количество экранов/шагов</td>
                   <td><span class="badge badge--mono">9 шагов · 4 среды</span></td>
+                  <td><span class="badge badge--success badge--mono">9 шагов · 3 среды</span></td>
                   <td><span class="badge badge--success badge--mono">8 шагов · 3 среды</span></td>
-                  <td>Короче путь (SMS → App Store → ДБО)</td>
                 </tr>
                 <tr>
                   <td>Установка ПИН-кода</td>
                   <td><span class="badge badge--danger">Поиск вручную в меню</span></td>
+                  <td><span class="badge badge--success">«Установите ПИН-код» на главной → рубашка карты → ПИН</span></td>
                   <td><span class="badge badge--success">Сразу после подписания (с опцией «Пропустить»)</span></td>
-                  <td>Карта сразу готова к оплате</td>
                 </tr>
               </tbody>
             </table>
@@ -647,7 +834,7 @@
   }
 
   /* ========================================================================
-     Render: Phone Screen Contents (AS-IS & TO-BE)
+     Shared Wireframe Helpers (Home "Карты", Card Sleeve, Passcode, PIN)
      ======================================================================== */
   function renderPhoneEnvBar(step) {
     if (step.env === 'SMS') {
@@ -678,11 +865,57 @@
       </div>`;
   }
 
+  function renderCardsHomeList({ cardAction, pinCtaText, statusPillHtml }) {
+    return `
+      <div class="cards-home-head">
+        <h3 class="cards-home-head__title">Карты</h3>
+        <span class="cards-home-head__action">Оформить</span>
+      </div>
+
+      <div class="cards-list">
+        <button type="button" class="card-row card-row--clickable" data-action="${cardAction}">
+          <div class="card-thumb">debit</div>
+          <div class="card-row__info">
+            <div class="card-row__top">
+              <span class="card-row__balance">0,00 ₽</span>
+              <span class="card-row__chevron">›</span>
+            </div>
+            <span class="card-row__name">Пластик</span>
+            <div class="card-chips">
+              <span class="card-chip"><span class="card-chip__net">МИР</span> 4821</span>
+              ${statusPillHtml || ''}
+            </div>
+            ${
+              pinCtaText
+                ? `<div class="card-row__pin-cta"><span>${escapeHtml(pinCtaText)}</span><span>→</span></div>`
+                : ''
+            }
+          </div>
+        </button>
+
+        <div class="card-row card-row--muted" aria-hidden="true">
+          <div class="card-thumb card-thumb--muted">card</div>
+          <div class="card-row__info">
+            <span class="card-row__balance" style="font-size: 14px; color: var(--ink-muted);">1 350,57 ₽</span>
+            <span class="card-row__name">Премиальная карта</span>
+            <div class="card-chips">
+              <span class="card-chip"><span class="card-chip__net">МИР</span> 3938</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
   function renderPasscodeScreen(scenarioId) {
-    const isAsis = scenarioId === 'asis';
-    const digits = isAsis ? state.asisPasscode : state.tobePasscode;
-    const quickAction = isAsis ? 'asis-passcode-quickfill' : 'tobe-passcode-quickfill';
-    const saveAction = isAsis ? 'asis-save-passcode' : 'tobe-save-passcode';
+    const digits =
+      scenarioId === 'asis'
+        ? state.asisPasscode
+        : scenarioId === 'tobe1'
+        ? state.tobe1Passcode
+        : state.tobePasscode;
+    const quickAction = `${scenarioId}-passcode-quickfill`;
+    const saveAction = `${scenarioId}-save-passcode`;
     const dots = [0, 1, 2, 3]
       .map((i) => {
         const ch = digits[i] || '';
@@ -724,9 +957,197 @@
     `;
   }
 
+  function renderTobeCommonEarlySteps(scenarioId, stepIndex) {
+    const otpKey = scenarioId === 'tobe1' ? 'tobe1OtpDbo' : 'tobeOtpDbo';
+    const otpVal = state[otpKey];
+    const docExpanded = scenarioId === 'tobe1' ? state.tobe1DocExpanded : state.tobeDocExpanded;
+    const consent = scenarioId === 'tobe1' ? state.tobe1Consent : state.tobeConsent;
+
+    switch (stepIndex) {
+      // Шаг 1: SMS со ссылкой на приложение (SMS #1)
+      case 0:
+        return `
+          <div class="wf-alert-box wf-alert-box--success">
+            SMS #1 · Прямой переход к установке ДБО без веб-этапа
+          </div>
+          <div class="sms-bubble">
+            <div class="sms-bubble__sender">
+              <span>BANK · SMS</span>
+              <span>сейчас</span>
+            </div>
+            <p class="sms-bubble__text">
+              Карта получена. Установите приложение и активируйте карту:
+            </p>
+            <button type="button" class="sms-link-btn" data-action="next">
+              🔗 https://bank.example/app
+            </button>
+          </div>
+          <p class="wf-subtitle" style="text-align: center; margin-top: 8px;">
+            Нажмите на ссылку в SMS, чтобы сразу перейти в App Store и установить ДБО
+          </p>
+        `;
+
+      // Шаг 2: App Store
+      case 1:
+        return `
+          <div class="wf-alert-box wf-alert-box--success">
+            Прямой переход из SMS в App Store — без промежуточной веб-страницы
+          </div>
+
+          <div class="wf-card">
+            <div class="store-head">
+              <div class="store-icon">ДБО</div>
+              <div class="store-meta">
+                <strong style="font-size: 15px;">Мобильный банк (ДБО)</strong>
+                <span class="wf-subtitle">Финансы · Активация карты внутри</span>
+                <span class="badge" style="width: fit-content; margin-top: 2px;">Бесплатно</span>
+              </div>
+            </div>
+
+            <div class="store-stats">
+              <div><strong>4.8 ★</strong>Оценка</div>
+              <div><strong>4+</strong>Возраст</div>
+              <div><strong>Финансы</strong>Категория</div>
+            </div>
+
+            <div class="store-shots">
+              <div class="store-shot">Активация<br/>в 1 клик</div>
+              <div class="store-shot">Установка<br/>ПИН-кода</div>
+              <div class="store-shot">Баланс и<br/>пополнение</div>
+            </div>
+          </div>
+
+          <div class="phone-footer-actions">
+            <button type="button" class="btn btn--full" data-action="next">
+              Загрузить / Открыть
+            </button>
+          </div>
+        `;
+
+      // Шаг 3: ДБО: ввод телефона
+      case 2:
+        return `
+          <h3 class="wf-title">Вход в мобильный банк</h3>
+          <p class="wf-subtitle">Введите номер телефона для входа и активации новой карты.</p>
+
+          <div class="wf-field">
+            <label class="wf-label" for="${scenarioId}-phone">Номер телефона</label>
+            <input
+              id="${scenarioId}-phone"
+              class="wf-input"
+              type="tel"
+              value="${escapeHtml(state.phoneInput)}"
+              data-input="phoneInput"
+            />
+          </div>
+
+          <div class="phone-footer-actions">
+            <button type="button" class="btn btn--full" data-action="next">
+              Далее
+            </button>
+          </div>
+        `;
+
+      // Шаг 4: ДБО: подтверждение входа (SMS #2)
+      case 3:
+        return `
+          <div class="wf-alert-box wf-alert-box--success">
+            ✓ SMS #2 · Единственный OTP за весь путь (нет SMS в браузере)
+          </div>
+          <h3 class="wf-title">Подтверждение входа</h3>
+          <p class="wf-subtitle">
+            Введите код из SMS, отправленный на номер ${escapeHtml(state.phoneInput)}.
+          </p>
+
+          <div class="wf-field">
+            <label class="wf-label" for="${scenarioId}-dbo-otp">Код из SMS</label>
+            <input
+              id="${scenarioId}-dbo-otp"
+              class="wf-input wf-input--code"
+              type="text"
+              inputmode="numeric"
+              maxlength="6"
+              placeholder="5904"
+              value="${escapeHtml(otpVal)}"
+              data-input="${otpKey}"
+              data-autofill-click="5904"
+            />
+            <button type="button" class="autofill-chip" data-autofill-target="${otpKey}" data-autofill-val="5904">
+              Из SMS: <code>5904</code> — подставить по клику
+            </button>
+          </div>
+
+          <div class="phone-footer-actions">
+            <button type="button" class="btn btn--full" data-action="${scenarioId}-confirm-dbo-otp">
+              Войти
+            </button>
+          </div>
+        `;
+
+      // Шаг 5: ДБО: установка код-пароля
+      case 4:
+        return renderPasscodeScreen(scenarioId);
+
+      // Шаг 6: ДБО: подписание документов по карте
+      case 5:
+        return `
+          <div class="badge badge--success badge--wrap">Подписание в ДБО · без дополнительной SMS</div>
+          <h3 class="wf-title">Подпишите документы по карте</h3>
+          <p class="wf-subtitle">Ознакомьтесь с документами — карта активируется сразу после подписания.</p>
+
+          <div class="wf-card">
+            <div class="doc-item">
+              <div>
+                <div class="doc-item__name">Заявление на выпуск и обслуживание</div>
+                <div class="doc-item__meta">PDF · 240 КБ</div>
+              </div>
+              <button type="button" class="btn btn--secondary btn--sm" data-action="toggle-${scenarioId}-doc">
+                ${docExpanded ? 'Скрыть' : 'Открыть'}
+              </button>
+            </div>
+            <div class="doc-item">
+              <div>
+                <div class="doc-item__name">Тарифный план по карте</div>
+                <div class="doc-item__meta">PDF · 180 КБ</div>
+              </div>
+              <span class="doc-item__meta">превью</span>
+            </div>
+            ${
+              docExpanded
+                ? `
+                <div class="doc-preview-box">
+                  <strong>Превью документа (wireframe)</strong>
+                  <div class="wire-line" style="width: 90%;"></div>
+                  <div class="wire-line" style="width: 78%;"></div>
+                  <div class="wire-line" style="width: 64%;"></div>
+                </div>`
+                : ''
+            }
+          </div>
+
+          <label class="wf-checkbox">
+            <input type="checkbox" data-action="toggle-${scenarioId}-consent" ${consent ? 'checked' : ''} />
+            <span>Согласен(на) с условиями и подписываю документы</span>
+          </label>
+          ${state.validationError ? `<p class="validation-hint">${escapeHtml(state.validationError)}</p>` : ''}
+
+          <div class="phone-footer-actions">
+            <button type="button" class="btn btn--full" data-action="${scenarioId}-sign">
+              Подписать и активировать
+            </button>
+          </div>
+        `;
+
+      default:
+        return '';
+    }
+  }
+
+  /* ========================================================================
+     Render: AS-IS Phone Screens (Steps 1..9)
+     ======================================================================== */
   function renderAsisScreen(stepIndex) {
     switch (stepIndex) {
-      // Шаг 1: SMS со ссылкой (SMS #1)
       case 0:
         return `
           <div class="badge badge--warn badge--wrap">SMS #1 · Входящее сообщение со ссылкой</div>
@@ -747,7 +1168,6 @@
           </p>
         `;
 
-      // Шаг 2: Веб: просмотр документов
       case 1:
         return `
           <h3 class="wf-title">Активация карты</h3>
@@ -796,7 +1216,6 @@
           </div>
         `;
 
-      // Шаг 3: Веб: ввод OTP (SMS #2)
       case 2:
         return `
           <div class="badge badge--danger badge--wrap">SMS #2 · OTP-код для подписания в браузере</div>
@@ -830,7 +1249,6 @@
           </div>
         `;
 
-      // Шаг 4: Веб: переход в App Store (Точка потери конверсии)
       case 3:
         return `
           <div class="wf-alert-box wf-alert-box--danger">
@@ -857,7 +1275,6 @@
           </div>
         `;
 
-      // Шаг 5: App Store
       case 4:
         return `
           <div class="wf-card">
@@ -890,7 +1307,6 @@
           </div>
         `;
 
-      // Шаг 6: ДБО: ввод телефона
       case 5:
         return `
           <h3 class="wf-title">Вход в мобильный банк</h3>
@@ -914,7 +1330,6 @@
           </div>
         `;
 
-      // Шаг 7: ДБО: подтверждение входа (SMS #3)
       case 6:
         return `
           <div class="badge badge--danger badge--wrap">SMS #3 · Повторная SMS для авторизации в ДБО</div>
@@ -948,24 +1363,64 @@
           </div>
         `;
 
-      // Шаг 8: ДБО: установка код-пароля приложения
       case 7:
         return renderPasscodeScreen('asis');
 
-      // Шаг 9: ДБО: главная (Боль: нет подсказки про ПИН; пункт «Установка ПИН-кода» спрятан в «Меню ···»)
+      // Шаг 9: ДБО: главная («Карты») → клик по карте → страница карты (рубашка) → «Меню ···» → «Установка ПИН-кода»
       case 8:
       default: {
+        if (state.asisHomeSubview === 'card') {
+          return `
+            <div class="wf-subview-header">
+              <button type="button" class="btn btn--secondary btn--sm" data-action="asis-back-home">
+                ← Карты
+              </button>
+              <span class="badge badge--danger">Нет подсказки про ПИН</span>
+            </div>
+
+            <div class="card-sleeve">
+              <div class="bank-card-wire__top">
+                <span>Пластик · МИР</span>
+                <span class="badge">Активна</span>
+              </div>
+              <div class="bank-card-wire__balance">0,00 ₽</div>
+              <div class="bank-card-wire__num">
+                <span>•••• •••• •••• 4821</span>
+                <span>12/29</span>
+              </div>
+            </div>
+
+            <div class="quick-actions">
+              <div class="quick-action-btn">Пополнить</div>
+              <div class="quick-action-btn">Перевести</div>
+              <button type="button" class="quick-action-btn quick-action-btn--interactive" data-action="asis-open-menu">
+                Меню ···
+              </button>
+            </div>
+
+            <div class="wf-alert-box wf-alert-box--danger">
+              На рубашке карты нет подсказки про ПИН — клиенту нужно самому открыть «Меню ···».
+            </div>
+
+            <div class="phone-footer-actions">
+              <button type="button" class="btn btn--full" data-action="go-tobe1">
+                Сравнить с TO-BE · Этап 1 →
+              </button>
+            </div>
+          `;
+        }
+
         if (state.asisHomeSubview === 'menu') {
           return `
             <div class="wf-subview-header">
-              <button type="button" class="btn btn--secondary btn--sm" data-action="asis-close-menu">
-                ← Назад
+              <button type="button" class="btn btn--secondary btn--sm" data-action="asis-open-card">
+                ← К карте
               </button>
               <span class="badge badge--danger">Поиск ПИН вручную</span>
             </div>
 
             <h3 class="wf-title">Меню карты</h3>
-            <p class="wf-subtitle">Дебетовая карта •••• 4821</p>
+            <p class="wf-subtitle">Пластик •••• 4821</p>
 
             <div class="wf-menu-list">
               <div class="wf-menu-item wf-menu-item--disabled">
@@ -992,12 +1447,6 @@
 
             <div class="wf-alert-box wf-alert-box--danger">
               Клиенту приходится самостоятельно искать «Установка ПИН-кода» среди пунктов меню.
-            </div>
-
-            <div class="phone-footer-actions">
-              <button type="button" class="btn btn--full" data-action="go-tobe">
-                Перейти к TO-BE →
-              </button>
             </div>
           `;
         }
@@ -1045,36 +1494,25 @@
           `;
         }
 
+        // Default subview: Главная «Карты» (как на скриншоте, без подсказки про ПИН)
         return `
-          <div class="bank-card-wire">
-            <div class="bank-card-wire__top">
-              <span>Дебетовая карта</span>
-              <span class="badge">Активна</span>
-            </div>
-            <div class="bank-card-wire__balance">0,00 ₽</div>
-            <div class="bank-card-wire__num">
-              <span>•••• •••• •••• 4821</span>
-              <span>12/29</span>
-            </div>
-          </div>
-
-          <div class="quick-actions">
-            <div class="quick-action-btn">Пополнить</div>
-            <div class="quick-action-btn">Перевести</div>
-            <button type="button" class="quick-action-btn quick-action-btn--interactive" data-action="asis-open-menu">
-              Меню ···
-            </button>
-          </div>
+          ${renderCardsHomeList({
+            cardAction: 'asis-open-card',
+            pinCtaText: '',
+            statusPillHtml: state.asisPinSet
+              ? '<span class="badge">ПИН задан вручную</span>'
+              : '<span class="badge">Активна</span>',
+          })}
 
           ${
             state.asisPinSet
               ? `
               <div class="wf-alert-box wf-alert-box--warn">
-                ПИН-код установлен вручную через «Меню ···» → «Установка ПИН-кода» (лишний поиск для клиента).
+                ПИН-код установлен вручную (Карта → «Меню ···» → «Установка ПИН-кода»).
               </div>`
               : `
               <div class="wf-alert-box wf-alert-box--danger">
-                Боль: клиенту нужно самому искать установку ПИН-кода в меню (нажмите «Меню ···»).
+                Боль: на главной нет подсказки про ПИН-код. Нажмите на карту, чтобы искать его в меню.
               </div>`
           }
 
@@ -1085,8 +1523,8 @@
           </div>
 
           <div class="phone-footer-actions">
-            <button type="button" class="btn btn--full" data-action="go-tobe">
-              Перейти к TO-BE →
+            <button type="button" class="btn btn--full" data-action="go-tobe1">
+              Перейти к TO-BE · Этап 1 →
             </button>
             <button type="button" class="btn btn--secondary btn--full" data-action="go-compare">
               Перейти к сравнению
@@ -1097,182 +1535,167 @@
     }
   }
 
-  function renderTobeScreen(stepIndex) {
+  /* ========================================================================
+     Render: TO-BE Stage 1 Phone Screens (Steps 1..9)
+     ======================================================================== */
+  function renderTobe1Screen(stepIndex) {
+    if (stepIndex <= 5) {
+      return renderTobeCommonEarlySteps('tobe1', stepIndex);
+    }
+
     switch (stepIndex) {
-      // Шаг 1: SMS со ссылкой на приложение (SMS #1)
-      case 0:
+      // Шаг 7: ДБО: главная («Карты») с надписью «Установите ПИН-код»
+      case 6:
         return `
+          ${renderCardsHomeList({
+            cardAction: 'next',
+            pinCtaText: state.tobe1PinSaved ? '' : 'Установите ПИН-код',
+            statusPillHtml: state.tobe1PinSaved
+              ? '<span class="badge badge--success">Готова к работе</span>'
+              : '',
+          })}
+
           <div class="wf-alert-box wf-alert-box--success">
-            SMS #1 · Прямой переход к установке ДБО без веб-этапа
-          </div>
-          <div class="sms-bubble">
-            <div class="sms-bubble__sender">
-              <span>BANK · SMS</span>
-              <span>сейчас</span>
-            </div>
-            <p class="sms-bubble__text">
-              Карта получена. Установите приложение и активируйте карту:
-            </p>
-            <button type="button" class="sms-link-btn" data-action="next">
-              🔗 https://bank.example/app
-            </button>
-          </div>
-          <p class="wf-subtitle" style="text-align: center; margin-top: 8px;">
-            Нажмите на ссылку в SMS, чтобы сразу перейти в App Store и установить ДБО
-          </p>
-        `;
-
-      // Шаг 2: App Store (SMS: 1)
-      case 1:
-        return `
-          <div class="wf-alert-box wf-alert-box--success">
-            Прямой переход из SMS в App Store — без промежуточной веб-страницы
-          </div>
-
-          <div class="wf-card">
-            <div class="store-head">
-              <div class="store-icon">ДБО</div>
-              <div class="store-meta">
-                <strong style="font-size: 15px;">Мобильный банк (ДБО)</strong>
-                <span class="wf-subtitle">Финансы · Активация карты внутри</span>
-                <span class="badge" style="width: fit-content; margin-top: 2px;">Бесплатно</span>
-              </div>
-            </div>
-
-            <div class="store-stats">
-              <div><strong>4.8 ★</strong>Оценка</div>
-              <div><strong>4+</strong>Возраст</div>
-              <div><strong>Финансы</strong>Категория</div>
-            </div>
-
-            <div class="store-shots">
-              <div class="store-shot">Активация<br/>в 1 клик</div>
-              <div class="store-shot">Установка<br/>ПИН-кода</div>
-              <div class="store-shot">Баланс и<br/>пополнение</div>
-            </div>
+            Этап 1: на главной «Карты» сразу видно «Установите ПИН-код». Нажмите на карту, чтобы перейти к рубашке карты.
           </div>
 
           <div class="phone-footer-actions">
             <button type="button" class="btn btn--full" data-action="next">
-              Загрузить / Открыть
+              Открыть карту →
             </button>
           </div>
         `;
 
-      // Шаг 3: ДБО: ввод телефона (SMS: 1)
-      case 2:
+      // Шаг 8: ДБО: страница карты с рубашкой («Установите ПИН-код, чтобы пользоваться картой»)
+      case 7:
         return `
-          <h3 class="wf-title">Вход в мобильный банк</h3>
-          <p class="wf-subtitle">Введите номер телефона для входа и активации новой карты.</p>
-
-          <div class="wf-field">
-            <label class="wf-label" for="tobe-phone">Номер телефона</label>
-            <input
-              id="tobe-phone"
-              class="wf-input"
-              type="tel"
-              value="${escapeHtml(state.phoneInput)}"
-              data-input="phoneInput"
-            />
-          </div>
-
-          <div class="phone-footer-actions">
-            <button type="button" class="btn btn--full" data-action="next">
-              Далее
+          <div class="wf-subview-header">
+            <button type="button" class="btn btn--secondary btn--sm" data-action="prev">
+              ← Карты
             </button>
+            <span class="badge badge--success">Этап 1 · Рубашка карты</span>
           </div>
-        `;
 
-      // Шаг 4: ДБО: подтверждение входа (SMS #2 — единственный OTP)
-      case 3:
-        return `
-          <div class="wf-alert-box wf-alert-box--success">
-            ✓ SMS #2 · Единственный OTP за весь путь (нет SMS в браузере)
+          <button type="button" class="card-sleeve card-sleeve--clickable" data-action="next">
+            <div class="bank-card-wire__top">
+              <span>Пластик · МИР</span>
+              <span class="badge badge--success">Активна</span>
+            </div>
+            <div class="bank-card-wire__balance">0,00 ₽</div>
+            <div class="card-sleeve__pin-banner">
+              <span>Установите ПИН-код, чтобы пользоваться картой</span>
+              <span>→</span>
+            </div>
+            <div class="bank-card-wire__num">
+              <span>•••• •••• •••• 4821</span>
+              <span>12/29</span>
+            </div>
+          </button>
+
+          <div class="quick-actions">
+            <div class="quick-action-btn">Пополнить</div>
+            <div class="quick-action-btn">Перевести</div>
+            <div class="quick-action-btn">Меню ···</div>
           </div>
-          <h3 class="wf-title">Подтверждение входа</h3>
-          <p class="wf-subtitle">
-            Введите код из SMS, отправленный на номер ${escapeHtml(state.phoneInput)}.
+
+          <p class="wf-subtitle" style="text-align: center;">
+            Нажмите на рубашку карты с надписью «Установите ПИН-код, чтобы пользоваться картой»
           </p>
-
-          <div class="wf-field">
-            <label class="wf-label" for="tobe-dbo-otp">Код из SMS</label>
-            <input
-              id="tobe-dbo-otp"
-              class="wf-input wf-input--code"
-              type="text"
-              inputmode="numeric"
-              maxlength="6"
-              placeholder="5904"
-              value="${escapeHtml(state.tobeOtpDbo)}"
-              data-input="tobeOtpDbo"
-              data-autofill-click="5904"
-            />
-            <button type="button" class="autofill-chip" data-autofill-target="tobeOtpDbo" data-autofill-val="5904">
-              Из SMS: <code>5904</code> — подставить по клику
-            </button>
-          </div>
-
-          <div class="phone-footer-actions">
-            <button type="button" class="btn btn--full" data-action="tobe-confirm-dbo-otp">
-              Войти
-            </button>
-          </div>
         `;
 
-      // Шаг 5: ДБО: установка код-пароля приложения
-      case 4:
-        return renderPasscodeScreen('tobe');
+      // Шаг 9: ДБО: установка ПИН-кода (и статус готовности после сохранения)
+      case 8:
+      default: {
+        if (state.tobe1PinSaved) {
+          return `
+            <div class="wf-subview-header">
+              <button type="button" class="btn btn--secondary btn--sm" data-action="tobe1-edit-pin">
+                ← Изменить ПИН
+              </button>
+              <span class="badge badge--success">ПИН установлен</span>
+            </div>
 
-      // Шаг 6: ДБО: подписание документов по карте (SMS: 2)
-      case 5:
-        return `
-          <div class="badge badge--success badge--wrap">Подписание в ДБО · без дополнительной SMS</div>
-          <h3 class="wf-title">Подпишите документы по карте</h3>
-          <p class="wf-subtitle">Ознакомьтесь с документами — карта активируется сразу после подписания.</p>
-
-          <div class="wf-card">
-            <div class="doc-item">
-              <div>
-                <div class="doc-item__name">Заявление на выпуск и обслуживание</div>
-                <div class="doc-item__meta">PDF · 240 КБ</div>
+            <div class="card-sleeve">
+              <div class="bank-card-wire__top">
+                <span>Пластик · МИР</span>
+                <span class="badge badge--success">Активна</span>
               </div>
-              <button type="button" class="btn btn--secondary btn--sm" data-action="toggle-tobe-doc">
-                ${state.tobeDocExpanded ? 'Скрыть' : 'Открыть'}
+              <div class="bank-card-wire__balance">0,00 ₽</div>
+              <div class="bank-card-wire__num">
+                <span>•••• •••• •••• 4821</span>
+                <span>12/29</span>
+              </div>
+            </div>
+
+            <div class="wf-alert-box wf-alert-box--success">
+              ✓ ПИН-код установлен — карта готова к работе!
+            </div>
+
+            <div class="wf-card wf-card--dashed">
+              <strong style="font-size: 12px;">TO-BE · Этап 1 завершён</strong>
+              <span class="wf-subtitle">
+                Итого: <strong>2 SMS</strong> (−33%), <strong>3 среды</strong>, <strong>0 веб-экранов</strong>. На Этапе 2 установка ПИН-кода встраивается сразу после подписания.
+              </span>
+            </div>
+
+            <div class="phone-footer-actions">
+              <button type="button" class="btn btn--full" data-action="go-tobe">
+                Пройти TO-BE · Этап 2 →
+              </button>
+              <button type="button" class="btn btn--secondary btn--full" data-action="go-compare">
+                Посмотреть сравнение
               </button>
             </div>
-            <div class="doc-item">
-              <div>
-                <div class="doc-item__name">Тарифный план по карте</div>
-                <div class="doc-item__meta">PDF · 180 КБ</div>
-              </div>
-              <span class="doc-item__meta">превью</span>
-            </div>
-            ${
-              state.tobeDocExpanded
-                ? `
-                <div class="doc-preview-box">
-                  <strong>Превью документа (wireframe)</strong>
-                  <div class="wire-line" style="width: 90%;"></div>
-                  <div class="wire-line" style="width: 78%;"></div>
-                  <div class="wire-line" style="width: 64%;"></div>
-                </div>`
-                : ''
-            }
+          `;
+        }
+
+        const dots = [0, 1, 2, 3]
+          .map((i) => {
+            const ch = state.tobe1PinDigits[i] || '';
+            return `<div class="pin-dot ${ch ? 'is-filled' : ''}">${ch ? '•' : ''}</div>`;
+          })
+          .join('');
+
+        return `
+          <div class="badge badge--success badge--wrap">Переход в 1 клик с рубашки карты</div>
+          <h3 class="wf-title">Придумайте ПИН-код для карты</h3>
+          <p class="wf-subtitle">Введите 4 цифры для карты •••• 4821.</p>
+
+          <div class="pin-dots" aria-label="Поле ввода 4 цифр ПИН-кода">
+            ${dots}
           </div>
 
-          <label class="wf-checkbox">
-            <input type="checkbox" data-action="toggle-tobe-consent" ${state.tobeConsent ? 'checked' : ''} />
-            <span>Согласен(на) с условиями и подписываю документы</span>
-          </label>
-          ${state.validationError ? `<p class="validation-hint">${escapeHtml(state.validationError)}</p>` : ''}
+          <div style="display: flex; justify-content: center;">
+            <button type="button" class="autofill-chip" data-action="tobe1-pin-quickfill">
+              Быстрый ввод: <code>1234</code>
+            </button>
+          </div>
+
+          <div class="mini-keypad" aria-label="Цифровая клавиатура ПИН-кода">
+            ${['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '⌫']
+              .map((key) => `<button type="button" class="keypad-btn" data-pin-key="${key}">${key}</button>`)
+              .join('')}
+          </div>
 
           <div class="phone-footer-actions">
-            <button type="button" class="btn btn--full" data-action="tobe-sign">
-              Подписать и активировать
+            <button type="button" class="btn btn--full" data-action="tobe1-save-pin">
+              Сохранить ПИН
             </button>
           </div>
         `;
+      }
+    }
+  }
 
+  /* ========================================================================
+     Render: TO-BE Stage 2 (Target) Phone Screens (Steps 1..8)
+     ======================================================================== */
+  function renderTobeScreen(stepIndex) {
+    if (stepIndex <= 5) {
+      return renderTobeCommonEarlySteps('tobe', stepIndex);
+    }
+
+    switch (stepIndex) {
       // Шаг 7: ДБО: установка ПИН-кода (Сохранить ПИН / Пропустить)
       case 6: {
         const dots = [0, 1, 2, 3]
@@ -1314,28 +1737,76 @@
         `;
       }
 
-      // Шаг 8: ДБО: главная
+      // Шаг 8: ДБО: главная («Карты»)
       case 7:
       default: {
         const pinSaved = state.pinStatus === 'saved';
-        return `
-          <div class="bank-card-wire">
-            <div class="bank-card-wire__top">
-              <span>Дебетовая карта</span>
-              <span class="badge badge--success">Активна</span>
-            </div>
-            <div class="bank-card-wire__balance">0,00 ₽</div>
-            <div class="bank-card-wire__num">
-              <span>•••• •••• •••• 4821</span>
-              <span>12/29</span>
-            </div>
-          </div>
 
-          <div class="quick-actions">
-            <div class="quick-action-btn">Пополнить</div>
-            <div class="quick-action-btn">Баланс</div>
-            <div class="quick-action-btn">Реквизиты</div>
-          </div>
+        if (state.tobeHomeSubview === 'card') {
+          return `
+            <div class="wf-subview-header">
+              <button type="button" class="btn btn--secondary btn--sm" data-action="tobe-back-home">
+                ← Карты
+              </button>
+              <span class="badge ${pinSaved ? 'badge--success' : 'badge--warn'}">
+                ${pinSaved ? 'ПИН установлен' : 'ПИН не задан'}
+              </span>
+            </div>
+
+            ${
+              pinSaved
+                ? `
+                <div class="card-sleeve">
+                  <div class="bank-card-wire__top">
+                    <span>Пластик · МИР</span>
+                    <span class="badge badge--success">Активна</span>
+                  </div>
+                  <div class="bank-card-wire__balance">0,00 ₽</div>
+                  <div class="bank-card-wire__num">
+                    <span>•••• •••• •••• 4821</span>
+                    <span>12/29</span>
+                  </div>
+                </div>`
+                : `
+                <button type="button" class="card-sleeve card-sleeve--clickable" data-action="back-to-pin">
+                  <div class="bank-card-wire__top">
+                    <span>Пластик · МИР</span>
+                    <span class="badge badge--success">Активна</span>
+                  </div>
+                  <div class="bank-card-wire__balance">0,00 ₽</div>
+                  <div class="card-sleeve__pin-banner">
+                    <span>Установите ПИН-код, чтобы пользоваться картой</span>
+                    <span>→</span>
+                  </div>
+                  <div class="bank-card-wire__num">
+                    <span>•••• •••• •••• 4821</span>
+                    <span>12/29</span>
+                  </div>
+                </button>`
+            }
+
+            <div class="quick-actions">
+              <div class="quick-action-btn">Пополнить</div>
+              <div class="quick-action-btn">Баланс</div>
+              <div class="quick-action-btn">Реквизиты</div>
+            </div>
+
+            <div class="phone-footer-actions">
+              <button type="button" class="btn btn--full" data-action="go-compare">
+                Посмотреть сравнение
+              </button>
+            </div>
+          `;
+        }
+
+        return `
+          ${renderCardsHomeList({
+            cardAction: 'tobe-open-card',
+            pinCtaText: pinSaved ? '' : 'Установите ПИН-код',
+            statusPillHtml: pinSaved
+              ? '<span class="badge badge--success">Активна</span>'
+              : '<span class="badge badge--warn">ПИН не задан</span>',
+          })}
 
           ${
             pinSaved
@@ -1345,13 +1816,13 @@
               </div>`
               : `
               <div class="wf-alert-box wf-alert-box--warn" style="display: flex; justify-content: space-between; align-items: center; gap: 8px;">
-                <span>ПИН не задан · можно установить позже</span>
+                <span>ПИН не задан · нажмите на карту или «Задать»</span>
                 <button type="button" class="btn btn--secondary btn--sm" data-action="back-to-pin">Задать</button>
               </div>`
           }
 
           <div class="wf-card wf-card--dashed">
-            <strong style="font-size: 12px;">Пилотный сценарий TO-BE завершён</strong>
+            <strong style="font-size: 12px;">Целевой TO-BE · Этап 2 завершён</strong>
             <span class="wf-subtitle">
               Итого: <strong>2 SMS</strong> (−33%), <strong>3 среды</strong>, <strong>8 экранов</strong>, без веб-этапа.
             </span>
@@ -1372,7 +1843,7 @@
      ======================================================================== */
   function renderSimulatorView(scenarioId) {
     const scenario = SCENARIOS[scenarioId];
-    const stepIndex = scenarioId === 'asis' ? state.asisStep : state.tobeStep;
+    const stepIndex = getStepIndex(scenarioId);
     const step = scenario.steps[stepIndex];
     const totalSteps = scenario.steps.length;
     const isAsis = scenarioId === 'asis';
@@ -1385,7 +1856,6 @@
       ? ' metric-box--success'
       : '';
 
-    // Environment trail showing visited & current environments
     const currentEnvIdx = scenario.environments.indexOf(step.env);
     const envTrailHtml = scenario.environments
       .map((envName, idx) => {
@@ -1421,9 +1891,19 @@
       })
       .join('');
 
-    const screenBody = isAsis
-      ? renderAsisScreen(stepIndex)
-      : renderTobeScreen(stepIndex);
+    const screenBody =
+      scenarioId === 'asis'
+        ? renderAsisScreen(stepIndex)
+        : scenarioId === 'tobe1'
+        ? renderTobe1Screen(stepIndex)
+        : renderTobeScreen(stepIndex);
+
+    const nextScenarioAction =
+      scenarioId === 'asis'
+        ? { action: 'go-tobe1', label: 'Переключить на TO-BE · Этап 1 →' }
+        : scenarioId === 'tobe1'
+        ? { action: 'go-tobe', label: 'Переключить на TO-BE · Этап 2 →' }
+        : { action: 'go-asis', label: 'Переключить на AS-IS →' };
 
     return `
       <div class="simulator-layout">
@@ -1509,17 +1989,30 @@
             <button type="button" class="btn btn--ghost btn--sm" data-action="go-compare">
               ← К сравнению
             </button>
-            <button
-              type="button"
-              class="btn btn--secondary btn--sm"
-              data-action="${isAsis ? 'go-tobe' : 'go-asis'}"
-            >
-              Переключить на ${isAsis ? 'TO-BE' : 'AS-IS'} →
+            <button type="button" class="btn btn--secondary btn--sm" data-action="${nextScenarioAction.action}">
+              ${escapeHtml(nextScenarioAction.label)}
             </button>
           </div>
         </aside>
       </div>
     `;
+  }
+
+  /* ========================================================================
+     Active Numeric Field Resolver (Passcodes & PINs)
+     ======================================================================== */
+  function getActiveNumericField() {
+    if (state.mode === 'asis' && state.asisStep === 7) return 'asisPasscode';
+    if (state.mode === 'asis' && state.asisStep === 8 && state.asisHomeSubview === 'pin') {
+      return 'asisPinDigits';
+    }
+    if (state.mode === 'tobe1' && state.tobe1Step === 4) return 'tobe1Passcode';
+    if (state.mode === 'tobe1' && state.tobe1Step === 8 && !state.tobe1PinSaved) {
+      return 'tobe1PinDigits';
+    }
+    if (state.mode === 'tobe' && state.tobeStep === 4) return 'tobePasscode';
+    if (state.mode === 'tobe' && state.tobeStep === 6) return 'pinDigits';
+    return null;
   }
 
   /* ========================================================================
@@ -1533,14 +2026,12 @@
     }
   }
 
-  // Header mode switcher
   modeButtons.forEach((btn) => {
     btn.addEventListener('click', () => {
       setMode(btn.dataset.mode);
     });
   });
 
-  // Delegated click handler
   root.addEventListener('click', (event) => {
     const openScenarioEl = event.target.closest('[data-open-scenario]');
     if (openScenarioEl) {
@@ -1551,7 +2042,7 @@
     }
 
     const jumpStepEl = event.target.closest('[data-jump-step]');
-    if (jumpStepEl && (state.mode === 'asis' || state.mode === 'tobe')) {
+    if (jumpStepEl && SCENARIOS[state.mode]) {
       goToStep(state.mode, Number(jumpStepEl.dataset.jumpStep));
       return;
     }
@@ -1576,15 +2067,9 @@
 
     const pinKeyBtn = event.target.closest('[data-pin-key]');
     if (pinKeyBtn) {
+      const pinField = getActiveNumericField();
+      if (!pinField) return;
       const key = pinKeyBtn.dataset.pinKey;
-      let pinField = 'pinDigits';
-      if (state.mode === 'asis' && state.asisStep === 7) {
-        pinField = 'asisPasscode';
-      } else if (state.mode === 'asis' && state.asisStep === 8 && state.asisHomeSubview === 'pin') {
-        pinField = 'asisPinDigits';
-      } else if (state.mode === 'tobe' && state.tobeStep === 4) {
-        pinField = 'tobePasscode';
-      }
       if (key === 'C') {
         state[pinField] = '';
       } else if (key === '⌫') {
@@ -1601,20 +2086,37 @@
 
     const action = actionEl.dataset.action;
     const currentScenario = state.mode;
-    const currentIdx = currentScenario === 'asis' ? state.asisStep : state.tobeStep;
+    const currentIdx = getStepIndex(currentScenario);
 
     switch (action) {
       case 'next':
         goToStep(currentScenario, currentIdx + 1);
         break;
       case 'prev':
-        if (currentScenario === 'asis' && state.asisStep === 8 && state.asisHomeSubview === 'pin') {
-          state.asisHomeSubview = 'menu';
+        if (currentScenario === 'asis' && state.asisStep === 8) {
+          if (state.asisHomeSubview === 'pin') {
+            state.asisHomeSubview = 'menu';
+            render();
+            break;
+          }
+          if (state.asisHomeSubview === 'menu') {
+            state.asisHomeSubview = 'card';
+            render();
+            break;
+          }
+          if (state.asisHomeSubview === 'card') {
+            state.asisHomeSubview = 'home';
+            render();
+            break;
+          }
+        }
+        if (currentScenario === 'tobe1' && state.tobe1Step === 8 && state.tobe1PinSaved) {
+          state.tobe1PinSaved = false;
           render();
           break;
         }
-        if (currentScenario === 'asis' && state.asisStep === 8 && state.asisHomeSubview === 'menu') {
-          state.asisHomeSubview = 'home';
+        if (currentScenario === 'tobe' && state.tobeStep === 7 && state.tobeHomeSubview === 'card') {
+          state.tobeHomeSubview = 'home';
           render();
           break;
         }
@@ -1629,17 +2131,28 @@
       case 'go-asis':
         setMode('asis', 0);
         break;
+      case 'go-tobe1':
+        setMode('tobe1', 0);
+        break;
       case 'go-tobe':
         setMode('tobe', 0);
         break;
+
+      // Document preview toggles
       case 'toggle-asis-doc':
         state.asisDocExpanded = !state.asisDocExpanded;
+        render();
+        break;
+      case 'toggle-tobe1-doc':
+        state.tobe1DocExpanded = !state.tobe1DocExpanded;
         render();
         break;
       case 'toggle-tobe-doc':
         state.tobeDocExpanded = !state.tobeDocExpanded;
         render();
         break;
+
+      // AS-IS transitions
       case 'asis-sign':
         if (!state.asisConsent) {
           state.validationError = 'Отметьте чекбокс согласия с документами, чтобы продолжить.';
@@ -1649,15 +2162,11 @@
         goToStep('asis', 2);
         break;
       case 'asis-confirm-web-otp':
-        if (!state.asisOtpWeb.trim()) {
-          state.asisOtpWeb = '4829';
-        }
+        if (!state.asisOtpWeb.trim()) state.asisOtpWeb = '4829';
         goToStep('asis', 3);
         break;
       case 'asis-confirm-dbo-otp':
-        if (!state.asisOtpDbo.trim()) {
-          state.asisOtpDbo = '7315';
-        }
+        if (!state.asisOtpDbo.trim()) state.asisOtpDbo = '7315';
         goToStep('asis', 7);
         break;
       case 'asis-passcode-quickfill':
@@ -1665,15 +2174,74 @@
         render();
         break;
       case 'asis-save-passcode':
-        if (state.asisPasscode.length < 4) {
-          state.asisPasscode = '2580';
-        }
+        if (state.asisPasscode.length < 4) state.asisPasscode = '2580';
         goToStep('asis', 8);
         break;
-      case 'tobe-confirm-dbo-otp':
-        if (!state.tobeOtpDbo.trim()) {
-          state.tobeOtpDbo = '5904';
+      case 'asis-open-card':
+        state.asisHomeSubview = 'card';
+        render();
+        break;
+      case 'asis-back-home':
+        state.asisHomeSubview = 'home';
+        render();
+        break;
+      case 'asis-open-menu':
+        state.asisHomeSubview = 'menu';
+        render();
+        break;
+      case 'asis-open-pin':
+        state.asisHomeSubview = 'pin';
+        render();
+        break;
+      case 'asis-pin-quickfill':
+        state.asisPinDigits = '1234';
+        render();
+        break;
+      case 'asis-save-pin':
+        if (state.asisPinDigits.length < 4) state.asisPinDigits = '1234';
+        state.asisPinSet = true;
+        state.asisHomeSubview = 'home';
+        render();
+        break;
+
+      // TO-BE Stage 1 transitions
+      case 'tobe1-confirm-dbo-otp':
+        if (!state.tobe1OtpDbo.trim()) state.tobe1OtpDbo = '5904';
+        goToStep('tobe1', 4);
+        break;
+      case 'tobe1-passcode-quickfill':
+        state.tobe1Passcode = '2580';
+        render();
+        break;
+      case 'tobe1-save-passcode':
+        if (state.tobe1Passcode.length < 4) state.tobe1Passcode = '2580';
+        goToStep('tobe1', 5);
+        break;
+      case 'tobe1-sign':
+        if (!state.tobe1Consent) {
+          state.validationError = 'Отметьте чекбокс согласия с документами, чтобы продолжить.';
+          render();
+          return;
         }
+        goToStep('tobe1', 6);
+        break;
+      case 'tobe1-pin-quickfill':
+        state.tobe1PinDigits = '1234';
+        render();
+        break;
+      case 'tobe1-save-pin':
+        if (state.tobe1PinDigits.length < 4) state.tobe1PinDigits = '1234';
+        state.tobe1PinSaved = true;
+        render();
+        break;
+      case 'tobe1-edit-pin':
+        state.tobe1PinSaved = false;
+        render();
+        break;
+
+      // TO-BE Stage 2 transitions
+      case 'tobe-confirm-dbo-otp':
+        if (!state.tobeOtpDbo.trim()) state.tobeOtpDbo = '5904';
         goToStep('tobe', 4);
         break;
       case 'tobe-passcode-quickfill':
@@ -1681,9 +2249,7 @@
         render();
         break;
       case 'tobe-save-passcode':
-        if (state.tobePasscode.length < 4) {
-          state.tobePasscode = '2580';
-        }
+        if (state.tobePasscode.length < 4) state.tobePasscode = '2580';
         goToStep('tobe', 5);
         break;
       case 'tobe-sign':
@@ -1699,9 +2265,7 @@
         render();
         break;
       case 'tobe-save-pin':
-        if (state.pinDigits.length < 4) {
-          state.pinDigits = '1234';
-        }
+        if (state.pinDigits.length < 4) state.pinDigits = '1234';
         state.pinStatus = 'saved';
         goToStep('tobe', 7);
         break;
@@ -1712,28 +2276,12 @@
       case 'back-to-pin':
         goToStep('tobe', 6);
         break;
-      case 'asis-open-menu':
-        state.asisHomeSubview = 'menu';
+      case 'tobe-open-card':
+        state.tobeHomeSubview = 'card';
         render();
         break;
-      case 'asis-close-menu':
-        state.asisHomeSubview = 'home';
-        render();
-        break;
-      case 'asis-open-pin':
-        state.asisHomeSubview = 'pin';
-        render();
-        break;
-      case 'asis-pin-quickfill':
-        state.asisPinDigits = '1234';
-        render();
-        break;
-      case 'asis-save-pin':
-        if (state.asisPinDigits.length < 4) {
-          state.asisPinDigits = '1234';
-        }
-        state.asisPinSet = true;
-        state.asisHomeSubview = 'home';
+      case 'tobe-back-home':
+        state.tobeHomeSubview = 'home';
         render();
         break;
       default:
@@ -1741,45 +2289,37 @@
     }
   });
 
-  // Delegated input & checkbox changes
   root.addEventListener('input', (event) => {
     const input = event.target.closest('[data-input]');
     if (!input) return;
-    const key = input.dataset.input;
-    state[key] = input.value;
+    state[input.dataset.input] = input.value;
   });
 
   root.addEventListener('change', (event) => {
     const checkbox = event.target.closest('[data-action]');
     if (!checkbox || checkbox.type !== 'checkbox') return;
-    if (checkbox.dataset.action === 'toggle-asis-consent') {
+    const act = checkbox.dataset.action;
+    if (act === 'toggle-asis-consent') {
       state.asisConsent = checkbox.checked;
       state.validationError = '';
       render();
-    } else if (checkbox.dataset.action === 'toggle-tobe-consent') {
+    } else if (act === 'toggle-tobe1-consent') {
+      state.tobe1Consent = checkbox.checked;
+      state.validationError = '';
+      render();
+    } else if (act === 'toggle-tobe-consent') {
       state.tobeConsent = checkbox.checked;
       state.validationError = '';
       render();
-    } else if (checkbox.dataset.action === 'toggle-biometrics') {
+    } else if (act === 'toggle-biometrics') {
       state.biometricsEnabled = checkbox.checked;
       render();
     }
   });
 
-  // Keyboard support for passcode & PIN entry screens
   window.addEventListener('keydown', (event) => {
     if (event.target.tagName === 'INPUT') return;
-
-    let pinField = null;
-    if (state.mode === 'asis' && state.asisStep === 7) {
-      pinField = 'asisPasscode';
-    } else if (state.mode === 'asis' && state.asisStep === 8 && state.asisHomeSubview === 'pin') {
-      pinField = 'asisPinDigits';
-    } else if (state.mode === 'tobe' && state.tobeStep === 4) {
-      pinField = 'tobePasscode';
-    } else if (state.mode === 'tobe' && state.tobeStep === 6) {
-      pinField = 'pinDigits';
-    }
+    const pinField = getActiveNumericField();
     if (!pinField) return;
 
     if (/^[0-9]$/.test(event.key) && state[pinField].length < 4) {
@@ -1791,7 +2331,6 @@
     }
   });
 
-  // Initial render
   updateHeaderTabs();
   render();
 })();

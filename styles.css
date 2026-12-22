@@ -1170,6 +1170,214 @@ button {
   gap: 8px;
 }
 
+/* ==========================================================================
+   Redesigned Home Screen ("Карты" list + Card Sleeve / Рубашка карты)
+   ========================================================================== */
+.cards-home-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cards-home-head__title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.cards-home-head__action {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+}
+
+.cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-row {
+  width: 100%;
+  text-align: left;
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  transition: border-color 0.15s ease, background 0.15s ease, transform 0.08s ease;
+}
+
+.card-row--clickable {
+  border-color: var(--ink);
+  cursor: pointer;
+}
+
+.card-row--clickable:hover {
+  background: var(--bg-muted);
+}
+
+.card-row--clickable:active {
+  transform: translateY(1px);
+}
+
+.card-row--muted {
+  opacity: 0.55;
+  border-style: dashed;
+  cursor: default;
+}
+
+.card-thumb {
+  width: 42px;
+  height: 28px;
+  border-radius: 5px;
+  border: 1.5px solid var(--ink);
+  background: var(--bg-muted);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 2px 4px;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.card-thumb--muted {
+  border-color: var(--border-strong);
+  background: var(--bg-subtle);
+}
+
+.card-row__info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-row__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.card-row__balance {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+.card-row__chevron {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.card-row__name {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.card-chips {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.card-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.card-chip__net {
+  font-size: 9px;
+  letter-spacing: 0.03em;
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+}
+
+.card-row__pin-cta {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--success-border);
+  background: var(--success-bg);
+  color: var(--success-text);
+}
+
+/* Card Sleeve (Рубашка карты) on Card Detail Page */
+.card-sleeve {
+  width: 100%;
+  text-align: left;
+  background: var(--bg-surface);
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+
+.card-sleeve--clickable {
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.08s ease;
+}
+
+.card-sleeve--clickable:hover {
+  background: var(--bg-subtle);
+}
+
+.card-sleeve--clickable:active {
+  transform: translateY(1px);
+}
+
+.card-sleeve__pin-banner {
+  border-radius: 8px;
+  padding: 9px 10px;
+  border: 1.5px dashed var(--success-text);
+  background: var(--success-bg);
+  color: var(--success-text);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
 .pin-dots {
   display: flex;
   justify-content: center;
